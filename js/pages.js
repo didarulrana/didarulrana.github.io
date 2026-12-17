@@ -46,14 +46,18 @@
     </div>`;
 
   const certs = [...(S.certifications || [])].sort((a, b) => b.date.localeCompare(a.date));
+  const dateText = (c) => c.dateLabel || fmtDate(c.date);
+  const certThumb = (c, zoom) => c.image
+    ? `<div class="cert-thumb"><img src="${esc(c.image)}" alt="Certificate: ${esc(c.title)}" loading="lazy">${zoom ? `<span class="zoom">View ⤢</span>` : ""}</div>`
+    : `<div class="cert-thumb cert-ph" aria-hidden="true"><span>${esc(c.badgeText || c.issuer.slice(0, 4))}</span></div>`;
   const certCard = (c) => `
     <button type="button" class="card cert-card reveal" data-cert="${esc(c.id)}" aria-label="View certificate: ${esc(c.title)}">
-      <div class="cert-thumb"><img src="${esc(c.image)}" alt="Certificate: ${esc(c.title)}" loading="lazy"><span class="zoom">View ⤢</span></div>
+      ${certThumb(c, true)}
       <div class="cert-body">
         <span class="badge" style="justify-self:start">${esc(c.category)}</span>
         <h3>${esc(c.title)}</h3>
         <div class="cert-issuer">${esc(c.issuer)}</div>
-        <div class="post-meta">${fmtDate(c.date)}${c.grade ? " · Grade " + esc(c.grade) : ""}</div>
+        <div class="post-meta">${dateText(c)}${c.grade ? " · Grade " + esc(c.grade) : ""}</div>
       </div>
     </button>`;
 
@@ -140,10 +144,10 @@
 
     ${certs.length ? `<section class="section"><div class="container">
       <div class="section-head"><div><span class="eyebrow">Credentials</span><h2>Certifications</h2></div><a href="certifications.html">View all certificates →</a></div>
-      <div class="grid g3">${certs.slice(0, 3).map((c) => `
+      <div class="grid g3">${(certs.some((c) => c.featured) ? certs.filter((c) => c.featured) : certs).slice(0, 3).map((c) => `
         <a class="card cert-card reveal" href="certifications.html" style="color:var(--text)">
-          <div class="cert-thumb"><img src="${esc(c.image)}" alt="Certificate: ${esc(c.title)}" loading="lazy"></div>
-          <div class="cert-body"><h3>${esc(c.title)}</h3><div class="cert-issuer">${esc(c.issuer)}</div><div class="post-meta">${fmtDate(c.date)}</div></div>
+          ${certThumb(c, false)}
+          <div class="cert-body"><h3>${esc(c.title)}</h3><div class="cert-issuer">${esc(c.issuer)}</div><div class="post-meta">${dateText(c)}</div></div>
         </a>`).join("")}</div>
     </div></section>` : ""}
 
@@ -181,7 +185,9 @@
       <div class="card reveal"><h3>Quick facts</h3>
         <div class="contact-row"><span class="ic">📍</span><div>${esc(S.location)}</div></div>
         <div class="contact-row"><span class="ic">💼</span><div>${esc(S.currently[0].title)}, ${esc(S.currently[0].org)}</div></div>
-        <div class="contact-row"><span class="ic">🎓</span><div>${esc(S.currently[1].title)}, ${esc(S.currently[1].org)}</div></div>      </div>
+        <div class="contact-row"><span class="ic">🎓</span><div>${esc(S.currently[1].title)}, ${esc(S.currently[1].org)}</div></div>
+        ${S.languages ? `<div class="contact-row"><span class="ic">🗣️</span><div>${S.languages.map(esc).join(" · ")}</div></div>` : ""}
+      </div>
     </div></section>
     <section class="section alt"><div class="container">
       <div class="section-head"><div><span class="eyebrow">Learning</span><h2>Education</h2></div></div>
@@ -286,27 +292,50 @@
     </div></section>`;
   };
 
-  /* ---------- RESUME (print friendly) ---------- */
-  R.resume = () => `
+  /* ---------- RESUME ---------- */
+  R.resume = () => {
+    const cv = S.cv || {};
+    const pages = cv.pages || [];
+    return `
     <section class="page-hero"><div class="container">
-      <div class="btn-row no-print" style="margin:0 0 20px"><button class="btn btn-primary" onclick="window.print()">Download as PDF / Print</button></div>
-      <h1 style="font-size:clamp(2rem,5vw,3rem)">${esc(S.name)}</h1>
-      <div class="lead" style="margin-bottom:6px">${esc(S.title)}</div>
-      <div class="muted">${esc(S.location)} · ${esc(S.email)} · ${esc(S.phone)} · ${esc(S.linkedin.replace("https://", ""))}</div>
+      <span class="eyebrow">Resume</span>
+      <h1 style="font-size:clamp(2rem,5vw,3.2rem)">${esc(S.name)}</h1>
+      <p class="lead">${esc(S.title)}. Open my CV as a PDF in a new tab, or read the text version below.</p>
+      ${cv.pdf ? `<div class="btn-row no-print">
+        <a class="btn btn-primary" href="${esc(cv.pdf)}" target="_blank" rel="noopener">Open CV (PDF) ↗</a>
+      </div>` : ""}
     </div></section>
-    <section class="section"><div class="container">
-      <h2>Summary</h2><p>${esc(S.summary)}</p>
+    ${pages.length ? `<section class="section no-print"><div class="container">
+      <div class="section-head"><div><span class="eyebrow">Preview</span><h2>My CV</h2></div><span class="muted">Click a page to enlarge</span></div>
+      <div class="grid g2 cv-pages">${pages.map((src, i) => `
+        <button type="button" class="cv-page reveal" data-cvpage="${i}" aria-label="Enlarge CV page ${i + 1}">
+          <img src="${esc(src)}" alt="CV page ${i + 1} of ${pages.length}" loading="lazy"><span>Page ${i + 1} of ${pages.length}</span>
+        </button>`).join("")}</div>
+    </div></section>
+    <dialog id="cvDlg" class="lightbox cv-dlg" aria-label="CV viewer">
+      <div class="cv-dlg-bar"><strong id="cvCount"></strong>
+        <div class="cv-dlg-actions"><button class="btn btn-ghost" id="cvPrev" aria-label="Previous page">←</button><button class="btn btn-ghost" id="cvNext" aria-label="Next page">→</button><button class="icon-btn" id="cvClose" aria-label="Close">✕</button></div>
+      </div>
+      <div class="cv-dlg-img"><img id="cvImg" alt=""></div>
+    </dialog>` : ""}
+    <section class="section alt"><div class="container">
+      <div class="section-head"><div><span class="eyebrow">Text version</span><h2>Resume in text</h2></div></div>
+      <p class="muted">${esc(S.location)} · ${esc(S.email)} · ${esc(S.phone)} · ${esc(S.linkedin.replace("https://", ""))}</p>
+      <h2 style="margin-top:28px">Summary</h2><p>${esc(S.cvSummary || S.summary)}</p>
       <h2 style="margin-top:32px">Experience</h2>
       ${S.experience.map((x) => x.roles.map((r) => `
         <div class="role"><div class="role-head"><h4>${esc(r.title)}, ${esc(x.org)}</h4><span class="period">${esc(r.period)}</span></div>
         ${r.highlights.length ? `<ul class="hl">${r.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}</div>`).join("")).join("")}
       <h2 style="margin-top:32px">Education</h2>
       ${S.education.map((e) => `<div class="role"><div class="role-head"><h4>${esc(e.degree)}, ${esc(e.school)}</h4><span class="period">${esc(e.period)}</span></div></div>`).join("")}
-      <h2 style="margin-top:32px">Skills</h2>
+      <h2 style="margin-top:32px">Certifications & training</h2>
+      ${certs.map((c) => `<div class="role"><div class="role-head"><h4>${esc(c.title)}, ${esc(c.issuer)}</h4><span class="period">${dateText(c)}</span></div></div>`).join("")}
+      <h2 style="margin-top:32px">Technical skills</h2>
       ${S.skills.map((g) => `<p><strong>${esc(g.group)}:</strong> ${g.items.map(esc).join(", ")}</p>`).join("")}
-      ${certs.length ? `<h2 style="margin-top:32px">Certifications</h2>
-      ${certs.map((c) => `<div class="role"><div class="role-head"><h4>${esc(c.title)}, ${esc(c.issuer)}</h4><span class="period">${fmtDate(c.date)}</span></div></div>`).join("")}` : ""}
+      ${S.languages ? `<h2 style="margin-top:32px">Languages</h2><p>${S.languages.map(esc).join(", ")}</p>` : ""}
+      <p class="muted" style="margin-top:24px">References available on request.</p>
     </div></section>`;
+  };
 
   /* ---------- CONTACT ---------- */
   R.contact = () => `
@@ -368,14 +397,16 @@
     const open = (i) => {
       idx = (i + shown.length) % shown.length;
       const c = shown[idx];
-      $("lbImg").src = c.image; $("lbImg").alt = "Certificate: " + c.title;
+      const hasImg = !!c.image;
+      dlg.querySelector(".lb-wrap").classList.toggle("noimg", !hasImg);
+      if (hasImg) { $("lbImg").src = c.image; $("lbImg").alt = "Certificate: " + c.title; }
       $("lbCat").textContent = c.category; $("lbTitle").textContent = c.title;
       $("lbIssuer").textContent = c.issuer; $("lbType").textContent = c.type || "";
-      $("lbMeta").textContent = fmtDate(c.date) + (c.grade ? " · Grade " + c.grade : "") + (c.hours ? " · " + c.hours + " hours" : "");
+      $("lbMeta").textContent = dateText(c) + (c.grade ? " · Grade " + c.grade : "") + (c.hours ? " · " + c.hours + " hours" : "");
       $("lbDesc").textContent = c.description || "";
       $("lbSkills").innerHTML = chips(c.skills);
       $("lbActions").innerHTML =
-        `<a class="btn btn-primary" href="${esc(c.image)}" target="_blank" rel="noopener">Open full size</a>` +
+        (hasImg ? `<a class="btn btn-primary" href="${esc(c.image)}" target="_blank" rel="noopener">Open full size</a>` : "") +
         (c.credentialUrl ? `<a class="btn btn-ghost" href="${esc(c.credentialUrl)}" target="_blank" rel="noopener">Verify</a>` : "");
       $("lbPrev").hidden = $("lbNext").hidden = shown.length < 2;
       if (!dlg.open) dlg.showModal();
@@ -399,6 +430,24 @@
       if (e.key === "ArrowRight") open(idx + 1);
     });
     paint();
+  }
+
+  if (page === "resume" && document.getElementById("cvDlg")) {
+    const dlg = document.getElementById("cvDlg"), pages = S.cv.pages;
+    let i = 0;
+    const show = (n) => {
+      i = (n + pages.length) % pages.length;
+      document.getElementById("cvImg").src = pages[i];
+      document.getElementById("cvImg").alt = "CV page " + (i + 1) + " of " + pages.length;
+      document.getElementById("cvCount").textContent = "Page " + (i + 1) + " of " + pages.length;
+      if (!dlg.open) dlg.showModal();
+    };
+    document.querySelectorAll("[data-cvpage]").forEach((b) => b.addEventListener("click", () => show(+b.dataset.cvpage)));
+    document.getElementById("cvPrev").addEventListener("click", () => show(i - 1));
+    document.getElementById("cvNext").addEventListener("click", () => show(i + 1));
+    document.getElementById("cvClose").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
   }
 
   if (page === "research" && S.publications.length) {

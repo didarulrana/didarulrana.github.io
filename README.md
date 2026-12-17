@@ -10,11 +10,12 @@ A multi-page static portfolio. No build step, works on GitHub Pages.
 - `research.html` Research interests, projects, publications
 - `packages.html` Service / gift packages with order form
 - `blog.html` and `post.html` Posts with search and tag filter
-- `resume.html` Print-friendly resume (Print → Save as PDF)
+- `resume.html` CV download, page previews and a text version of the resume
 - `contact.html` Contact details and message form
 
 ## How to update (everything is in `data/site.js`)
 - **New job or role:** add an entry to `experience`.
+- **New CV:** replace `assets/Didarul-Islam-Rana-CV.pdf` and the two preview images `assets/cv-page-1.jpg`, `assets/cv-page-2.jpg` (export each PDF page as a JPG). The CV on this site has the home address and references removed.
 - **New certificate:** copy the image into `assets/certificates/`, then add an entry to `certifications` (title, issuer, date, category, image). Add `credentialUrl` to show a Verify button.
 - **New paper:** add an object to `publications` (an example is in the file). It appears on the Research page with filters.
 - **New blog post:** add an object at the top of `posts`.

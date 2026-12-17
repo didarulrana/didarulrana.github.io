@@ -17,10 +17,16 @@ window.SITE = {
   ],
   location: "Dhaka, Bangladesh",
   availability: "Open to new opportunities", // EDIT ME
-  email: "didarul.steelmarkss@gmail.com",
+  email: "ranadidarulislam@gmail.com",
   phone: "01912753610",
   linkedin: "https://www.linkedin.com/in/didarulrana",
   website: "https://didarulrana.github.io/",
+  cv: {
+    pdf: "assets/Didarul-Islam-Rana-CV.pdf",              // replace this file to update the CV
+    filename: "Didarul-Islam-Rana-CV.pdf",
+    pages: ["assets/cv-page-1.jpg", "assets/cv-page-2.jpg"] // preview images of each page
+  },
+  languages: ["Bengali (Native)", "English (Professional Proficiency)"],
   photo: "assets/profile.jpg",        // hero portrait; replace the file to change it
   photoAlt: "Portrait of Didarul Islam Rana",
   facebook: "https://www.facebook.com/didarulislam.rana.5/",
@@ -31,6 +37,9 @@ window.SITE = {
 
   summary:
     "System Engineer with 4+ years of experience in network administration and IT support. I keep networks reliable, secure and fast, and I am now growing into academic research alongside my Computer Science degree.",
+
+  cvSummary:
+    "IT Professional with 4+ years of experience in network infrastructure, server administration, end-user support, and broadcasting system operations. Proficient in MikroTik router configuration and Cisco, Nexus, and BDCom switch management, LAN/WAN/VPN/VLAN implementation, firewall management, Windows Server, Microsoft 365, desktop and laptop troubleshooting, Soyal attendance system management, and WordPress customization. Committed to delivering secure, reliable, and scalable IT solutions while ensuring high system availability, operational efficiency, and business continuity.",
 
   about: [
     "I am an IT professional based in Dhaka with more than four years of hands-on experience in network administration, infrastructure management and end-user support. I work comfortably with MikroTik RouterOS and Cisco, and I care about one thing above all: keeping operations running with minimal downtime.",
@@ -54,9 +63,9 @@ window.SITE = {
     },
     {
       kind: "Study",
-      title: "BSc in Computer Science",
+      title: "BSc in Computer Science & Engineering",
       org: "Northern University Bangladesh",
-      note: "Oct 2025 – Nov 2029 (expected)."
+      note: "Oct 2025 – 2028 (expected)."
     }
   ],
 
@@ -72,11 +81,12 @@ window.SITE = {
           highlights: [
             "Manage IT operations across three group companies, supporting ERP systems, CCTV and end-user support.",
             "Configure and manage MikroTik RouterOS for routing, bandwidth management, traffic shaping and network security.",
+            "Administer LAN/WAN/VLAN infrastructure, firewalls, VPN connectivity and system access controls to keep network operations secure and reliable.",
             "Maintain Tally ERP software and server operations.",
             "Administer Soyal biometric attendance systems: configuration, enrollment, data import/export and reporting.",
             "Manage CCTV surveillance systems: IP camera configuration, monitoring and troubleshooting."
           ],
-          tags: ["MikroTik", "Tally ERP", "CCTV", "Soyal Biometric", "Servers"]
+          tags: ["MikroTik", "LAN/WAN/VLAN", "Firewalls", "VPN", "Tally ERP", "CCTV", "Soyal Biometric"]
         }
       ]
     },
@@ -89,12 +99,13 @@ window.SITE = {
           title: "System Engineer",
           period: "Mar 2024 – Jan 2026",
           highlights: [
-            "Provided comprehensive IT support, networking solutions and broadcasting system maintenance.",
-            "Troubleshot and resolved network issues, ensuring minimal downtime and seamless client operations.",
-            "Maintained system integrity by proactively monitoring, upgrading and securing IT infrastructure.",
-            "Kept up with the latest advancements in AI and emerging technologies to deliver innovative solutions."
+            "Delivered IT support, network administration and broadcasting system maintenance for enterprise clients.",
+            "Configured and managed Cisco, Nexus and BDCom switches to ensure stable, secure, high-performance network operations.",
+            "Managed servers and performed system monitoring, maintenance, troubleshooting and upgrades to maximize availability.",
+            "Administered Sumavision QAM and Transcoder systems, ensuring uninterrupted digital TV broadcasting services.",
+            "Performed 24/7 monitoring of network, server and broadcasting systems, proactively identifying and resolving issues to minimize downtime."
           ],
-          tags: ["Networking", "ISP / Wi-Fi", "Broadcasting", "Monitoring"]
+          tags: ["Cisco", "Nexus", "BDCom", "Windows Server", "Sumavision QAM", "24/7 monitoring"]
         },
         {
           title: "Junior System Engineer",
@@ -142,13 +153,13 @@ window.SITE = {
   education: [
     {
       school: "Northern University Bangladesh",
-      degree: "Bachelor's degree, Computer Science",
-      period: "Oct 2025 – Nov 2029 (expected)",
+      degree: "Bachelor of Science in Computer Science & Engineering",
+      period: "Oct 2025 – 2028 (expected)",
       current: true
     },
     {
       school: "Moulvibazar Polytechnic Institute",
-      degree: "Diploma in Engineering, Computer Science",
+      degree: "Diploma in Engineering, Computer Science (GPA 4.39)",
       period: "2018 – 2021"
     },
     {
@@ -159,10 +170,16 @@ window.SITE = {
   ],
 
   skills: [
-    { group: "Networking", items: ["MikroTik RouterOS", "Cisco", "Routing", "Bandwidth management", "Traffic shaping", "Network security", "Troubleshooting"] },
-    { group: "Systems & IT Support", items: ["Systems management", "Systems engineering", "Google Workspace", "Server operations", "End-user support", "Infrastructure monitoring"] },
-    { group: "Business & Security Systems", items: ["Tally ERP", "ERP support", "CCTV & IP cameras", "Soyal biometric attendance"] },
-    { group: "Teaching & Web", items: ["Microsoft Office", "WordPress customization", "Training & curriculum design"] }
+    { group: "Networking", items: ["LAN", "WAN", "VLAN", "TCP/IP", "DHCP", "DNS", "VPN"] },
+    { group: "Network Devices", items: ["MikroTik RouterOS", "Cisco", "Nexus", "BDCom switches"] },
+    { group: "Network Security", items: ["Firewall management", "Bandwidth management", "Traffic shaping"] },
+    { group: "Server Administration", items: ["Windows Server", "Server management", "System backup"] },
+    { group: "Broadcasting Systems", items: ["Sumavision QAM", "Transcoder", "Broadcast system monitoring"] },
+    { group: "IT Support", items: ["Desktop & laptop troubleshooting", "Hardware installation", "End-user support", "Remote support"] },
+    { group: "ERP & Productivity", items: ["ERP support (Tally)", "Microsoft 365", "Microsoft Office"] },
+    { group: "Surveillance & Access Control", items: ["CCTV / IP camera systems", "Soyal attendance systems"] },
+    { group: "Email Servers", items: ["Microsoft Exchange Server 2016/2019", "Microsoft 365 administration"] },
+    { group: "Web", items: ["WordPress customization"] }
   ],
 
   /* ---------------- CERTIFICATIONS ----------------
@@ -170,6 +187,38 @@ window.SITE = {
      category: "Technical" | "Professional Development"
      Optional fields: grade, hours, credentialUrl (a "Verify" button appears). */
   certifications: [
+    {
+      id: "ccna",
+      badgeText: "CCNA",
+      title: "CCNA (Cisco Certified Network Associate)",
+      type: "Networking certification training",
+      issuer: "CSL IT, Dhaka",
+      category: "Technical",
+      date: "2022-01-01", dateLabel: "2022",
+      featured: true,
+      skills: ["Cisco", "Networking"]
+    },
+    {
+      id: "mtcna",
+      badgeText: "MTCNA",
+      title: "MTCNA (MikroTik Certified Network Associate)",
+      type: "Networking certification training",
+      issuer: "CSL IT, Dhaka",
+      category: "Technical",
+      date: "2022-01-01", dateLabel: "2022",
+      featured: true,
+      skills: ["MikroTik", "RouterOS"]
+    },
+    {
+      id: "digital-marketing",
+      badgeText: "DM",
+      title: "Digital Marketing",
+      type: "Training",
+      issuer: "Learning & Earning Development Project, Sylhet",
+      category: "Technical",
+      date: "2020-01-01", dateLabel: "2020",
+      skills: ["Digital marketing"]
+    },
     {
       id: "corporate-ask-strategic-career",
       title: "Strategic Career Engineering",
@@ -205,6 +254,7 @@ window.SITE = {
     },
     {
       id: "bteb-graphics-multimedia",
+      featured: true,
       title: "Graphics Design and Multimedia Programming",
       type: "National Skill Standard Basic Course (360 hrs, 6 months)",
       issuer: "Bangladesh Technical Education Board (BTEB), Dhaka",

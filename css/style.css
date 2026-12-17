@@ -179,6 +179,24 @@ button.chip.on, button.chip:hover { color: var(--accent-ink); background: var(--
 .lb-nav { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 @media (max-width: 800px) { .lb-wrap { grid-template-columns: 1fr; max-height: 92vh; overflow: auto; } .lb-info { overflow: visible; } }
 
+/* ---------- CV, placeholders, header button ---------- */
+.cert-ph { display: grid; place-items: center; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 22%, var(--surface-2)), color-mix(in srgb, var(--accent-2) 18%, var(--surface-2))); }
+.cert-ph span { font: 700 clamp(2rem, 5vw, 2.8rem) var(--font-head); letter-spacing: .04em; color: var(--text); opacity: .85; }
+.lb-wrap.noimg { grid-template-columns: 1fr; }
+.lb-wrap.noimg .lb-img { display: none; }
+.cv-page { display: grid; gap: 10px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); cursor: zoom-in; font: inherit; color: var(--muted); text-align: center; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.cv-page:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
+.cv-page img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.cv-dlg { width: min(900px, 94vw); max-height: 94vh; flex-direction: column; }
+.cv-dlg[open] { display: flex; }
+.cv-dlg-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.cv-dlg-actions { display: flex; gap: 8px; align-items: center; }
+.cv-dlg-img { overflow: auto; background: #fff; }
+.cv-dlg-img img { width: 100%; height: auto; display: block; }
+.nav-cv { padding: 9px 16px; font-size: .88rem; }
+.menu-cv { display: none; }
+@media (max-width: 1060px) { .nav-cv { display: none; } .menu-cv { display: block; } }
+
 /* ---------- Empty state ---------- */
 .empty { text-align: center; padding: 48px 24px; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
 .empty .big { font-size: 2.4rem; }

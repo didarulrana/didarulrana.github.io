@@ -26,6 +26,9 @@
     const links = NAV.map(([href, label, key]) =>
       `<li><a href="${href}" class="${key === page || (key === "blog" && page === "post") ? "active" : ""}">${label}</a></li>`
     ).join("");
+    const cv = S.cv;
+    const cvBtn = cv ? `<a class="btn btn-primary nav-cv" href="${esc(cv.pdf)}" target="_blank" rel="noopener" aria-label="Open my CV as PDF in a new tab" title="Open CV (PDF) in a new tab">CV ↗</a>` : "";
+    const cvMenu = cv ? `<li class="menu-cv"><a href="${esc(cv.pdf)}" target="_blank" rel="noopener">CV (PDF) ↗</a></li>` : "";
     const el = document.createElement("header");
     el.className = "site-header";
     el.innerHTML = `
@@ -33,8 +36,9 @@
         <a class="brand" href="index.html" aria-label="${esc(S.name)} home">
           <span class="brand-mark">${esc(S.initials)}</span><span>${esc(S.name)}</span>
         </a>
-        <ul class="nav-links" id="navLinks">${links}</ul>
+        <ul class="nav-links" id="navLinks">${links}${cvMenu}</ul>
         <div class="nav-actions">
+          ${cvBtn}
           <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme"></button>
           <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
         </div>
