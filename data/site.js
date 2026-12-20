@@ -314,7 +314,7 @@ window.SITE = {
       name: "CV Makeover",
       tagline: "A sharper CV, written to get interviews.",
       features: ["Full CV rewrite & formatting", "ATS-friendly layout", "One round of revisions", "Delivered as DOCX + PDF"],
-      price: ""
+      price: "Starting from ৳500"
     },
     {
       id: "linkedin",
@@ -322,7 +322,7 @@ window.SITE = {
       name: "LinkedIn Profile Boost",
       tagline: "Make your profile easy for recruiters to find.",
       features: ["Headline & summary rewrite", "Skills and keyword optimization", "Experience section polish"],
-      price: ""
+      price: "Starting from ৳800"
     },
     {
       id: "portfolio",
@@ -330,7 +330,7 @@ window.SITE = {
       name: "Personal Portfolio Website",
       tagline: "A clean, fast site like this one, for you.",
       features: ["Multi-page portfolio", "Mobile-friendly design", "Free hosting on GitHub Pages", "Easy-to-edit content file"],
-      price: ""
+      price: "Starting from ৳3,000"
     },
     {
       id: "it-setup",
@@ -338,6 +338,30 @@ window.SITE = {
       name: "Home & Office Network Setup",
       tagline: "Stable Wi-Fi and a secure network, configured properly.",
       features: ["MikroTik router configuration", "Bandwidth management", "Wi-Fi coverage advice", "Basic security hardening"],
+      price: ""
+    },
+    {
+      id: "mikrotik-config",
+      icon: "📡",
+      name: "MikroTik Router Configuration",
+      tagline: "Load balancing, firewall and bandwidth control, set up properly.",
+      features: ["Multi-ISP load balancing & failover", "Firewall and security rules", "Bandwidth management & queues", "Remote configuration available"],
+      price: ""
+    },
+    {
+      id: "office-network",
+      icon: "🏢",
+      name: "Office Network Setup (Dhaka)",
+      tagline: "LAN, Wi-Fi and VLANs planned and configured for your office.",
+      features: ["LAN/WAN and VLAN design", "Switch and Wi-Fi configuration", "VPN for remote staff", "Documentation handed over"],
+      price: ""
+    },
+    {
+      id: "workspace-setup",
+      icon: "✉️",
+      name: "Google Workspace & Email Setup",
+      tagline: "Business email on your own domain, ready for your team.",
+      features: ["Domain and email setup", "User and group management", "Security basics (2-step verification, SPF/DKIM)", "Short admin handover"],
       price: ""
     }
   ],
