@@ -26,3 +26,7 @@ Search for `EDIT ME` in `data/site.js` for starter content that you should confi
 
 ## Publish on GitHub Pages
 Copy all files into your `didarulrana.github.io` repository (replacing the old files), commit and push.
+
+## Blog: static pages and Bangla
+Posts live in `data/site.js` (`posts`). Add a `bn: { title, excerpt, coverAlt, body }` object to a post to give it a Bangla version, and give it a `cover` image (SVG on the page plus a PNG of the same name for social share previews).
+After adding or changing a post, run `node tools/build-posts.js` from the repo root. It writes the static pages `blog-<slug>.html` and `bn-blog-<slug>.html` (Open Graph tags, hreflang, structured data) and regenerates `sitemap.xml`.

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MikroTik security checklist for every new router | Didarul Islam Rana</title>
+  <meta name="description" content="Eight quick settings that close the most common holes on a new or inherited MikroTik router.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://didarulrana.github.io/blog-mikrotik-security-checklist.html">
+  <link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-mikrotik-security-checklist.html">
+  <link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-mikrotik-security-checklist.html">
+  <link rel="alternate" hreflang="x-default" href="https://didarulrana.github.io/blog-mikrotik-security-checklist.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Didarul Islam Rana">
+  <meta property="og:title" content="MikroTik security checklist for every new router">
+  <meta property="og:description" content="Eight quick settings that close the most common holes on a new or inherited MikroTik router.">
+  <meta property="og:url" content="https://didarulrana.github.io/blog-mikrotik-security-checklist.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bn_BD">
+  <meta property="og:image" content="https://didarulrana.github.io/assets/blog/mikrotik-security-checklist.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shield with a checklist of eight MikroTik security settings: updates, admin user, services, Winbox and SSH, firewall, neighbor discovery, DNS and backups">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:tag" content="MikroTik">
+  <meta property="article:tag" content="Security">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MikroTik security checklist for every new router">
+  <meta name="twitter:description" content="Eight quick settings that close the most common holes on a new or inherited MikroTik router.">
+  <meta name="twitter:image" content="https://didarulrana.github.io/assets/blog/mikrotik-security-checklist.png">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MikroTik security checklist for every new router","description":"Eight quick settings that close the most common holes on a new or inherited MikroTik router.","image":"https://didarulrana.github.io/assets/blog/mikrotik-security-checklist.png","inLanguage":"en","datePublished":"2026-12-20","dateModified":"2026-12-20","keywords":"MikroTik, Security","mainEntityOfPage":"https://didarulrana.github.io/blog-mikrotik-security-checklist.html","author":{"@type":"Person","name":"Didarul Islam Rana","url":"https://didarulrana.github.io/"}}</script>
+</head>
+<body data-page="post-static" data-lang="en">
+  <main id="app">
+    <section class="page-hero"><div class="container article" lang="en">
+      <a href="blog.html?lang=en">← All posts</a>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="blog-mikrotik-security-checklist.html" hreflang="en" lang="en" class="on" aria-current="page">English</a>
+        <a href="bn-blog-mikrotik-security-checklist.html" hreflang="bn" lang="bn">বাংলা</a>
+      </nav>
+      <h1 style="font-size:clamp(2rem,5vw,3rem);margin-top:16px">MikroTik security checklist for every new router</h1>
+      <div class="post-meta">20 Dec 2026 · 2 min read</div><div class="chips"><span class="chip">MikroTik</span><span class="chip">Security</span></div>
+    </div></section>
+    <section class="section"><div class="container article" lang="en">
+      <img class="post-cover post-cover-lg" src="assets/blog/mikrotik-security-checklist.svg" alt="Shield with a checklist of eight MikroTik security settings: updates, admin user, services, Winbox and SSH, firewall, neighbor discovery, DNS and backups" width="1200" height="630" decoding="async">
+      <p>A MikroTik router is powerful, and out of the box it is not locked down for the open internet. Whenever I set up or take over a router, I go through this list.</p>
+      <h2>The checklist</h2>
+      <ul><li>Update RouterOS and the router firmware to a current stable release.</li><li>Create a new admin account with a strong password, and remove or disable the default admin user.</li><li>Open the IP Services list and disable what you do not use, such as telnet, FTP, the web interface and the API. Keep only Winbox or SSH.</li><li>Restrict the services you keep to trusted addresses (for example your office LAN or a VPN) using the allowed address setting.</li><li>Build the firewall input chain so that it accepts established and related connections, drops invalid ones, allows only what you need, and drops everything else arriving from the WAN.</li><li>Turn off neighbor discovery and the MAC server on the WAN side.</li><li>Do not let the router answer DNS requests from the internet. Leave remote DNS requests off unless you really need them.</li><li>Take a regular export of the configuration plus a binary backup, and store it away from the router.</li></ul>
+      <h2>Why these matter</h2>
+      <p>Routers with open management services and weak passwords are found and attacked by automated scans, and an open DNS resolver can be abused in attacks on other people. Each item above takes a few minutes and removes a common way in.</p>
+      <h2>After the basics</h2>
+      <ul><li>Add bandwidth limits and queues so one device cannot use the whole link.</li><li>Use a VPN for staff who work remotely, instead of exposing management ports.</li><li>Review the logs now and then for repeated failed logins.</li></ul>
+      <p>I work with MikroTik RouterOS for routing, bandwidth management and security. If you want your router checked or configured, you can contact me from the contact page.</p>
+      <div class="btn-row"><a class="btn btn-ghost" href="blog.html?lang=en">← More posts</a><a class="btn btn-primary" href="contact.html">Get in touch</a></div>
+    </div></section>
+  </main>
+  <script src="data/site.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@
 
   function buildHeader() {
     const links = NAV.map(([href, label, key]) =>
-      `<li><a href="${href}" class="${key === page || (key === "blog" && page === "post") ? "active" : ""}">${label}</a></li>`
+      `<li><a href="${href}" class="${key === page || (key === "blog" && (page === "post" || page === "post-static")) ? "active" : ""}">${label}</a></li>`
     ).join("");
     const cv = S.cv;
     const cvBtn = cv ? `<a class="btn btn-primary nav-cv" href="${esc(cv.pdf)}" target="_blank" rel="noopener" aria-label="Open my CV as PDF in a new tab" title="Open CV (PDF) in a new tab">CV ↗</a>` : "";

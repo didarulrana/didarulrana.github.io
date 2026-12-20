@@ -5,24 +5,51 @@
   const app = document.getElementById("app");
   const page = document.body.dataset.page;
 
+  /* ---------- Language (posts only: English / Bangla) ---------- */
+  const qLang = new URLSearchParams(location.search).get("lang");
+  let lang = "en";
+  try { lang = qLang === "bn" || qLang === "en" ? qLang : localStorage.getItem("lang") || "en"; } catch (e) { lang = qLang === "bn" ? "bn" : "en"; }
+  if (lang !== "bn") lang = "en";
+  // Only the blog list follows the chosen language; every other page stays English.
+  const uiLang = page === "blog" ? lang : "en";
+  const T = {
+    en: { blogTitle: "Posts & notes", blogLead: "Notes from IT, networking and my research journey.", search: "Search posts…", all: "All", none: "No posts match your search.", read: (n) => n + " min read" },
+    bn: { blogTitle: "পোস্ট ও নোট", blogLead: "IT, নেটওয়ার্কিং আর আমার গবেষণার পথচলা থেকে নোট।", search: "পোস্ট খুঁজুন…", all: "সব", none: "আপনার খোঁজের সাথে মেলে এমন কোনো পোস্ট নেই।", read: (n) => n.toLocaleString("bn-BD") + " মিনিটের পড়া" }
+  };
+  // Localised view of a post (falls back to English when there is no Bangla version)
+  const loc = (p, l) => (l === "bn" && p.bn ? p.bn : p);
+  const postFile = (p, l) => (l === "bn" && p.bn ? "bn-blog-" : "blog-") + p.slug + ".html";
+  const fmtPostDate = (iso, l) =>
+    l === "bn" ? new Date(iso + "T00:00:00").toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }) : fmtDate(iso);
+  if (page === "blog" && lang === "bn") {
+    const f = document.createElement("link");
+    f.rel = "stylesheet";
+    f.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap";
+    document.head.appendChild(f);
+  }
+
   const chips = (arr) => (arr && arr.length ? `<div class="chips">${arr.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : "");
   const head = (eyebrow, title, lead) => `
     <section class="page-hero"><div class="container">
       <span class="eyebrow">${esc(eyebrow)}</span><h1 style="font-size:clamp(2rem,5vw,3.2rem)">${esc(title)}</h1>
       ${lead ? `<p class="lead">${esc(lead)}</p>` : ""}
     </div></section>`;
-  const readTime = (p) => {
-    const words = p.body.map((b) => (Array.isArray(b.v) ? b.v.join(" ") : b.v)).join(" ").split(/\s+/).length;
-    return Math.max(1, Math.round(words / 200)) + " min read";
+  const readTime = (p, l) => {
+    const t = loc(p, l);
+    const words = t.body.map((b) => (Array.isArray(b.v) ? b.v.join(" ") : b.v || "")).join(" ").split(/\s+/).length;
+    return (T[l] || T.en).read(Math.max(1, Math.round(words / (l === "bn" ? 160 : 200))));
   };
-  const postCard = (p) => `
-    <a class="card post-card reveal" href="post.html?id=${encodeURIComponent(p.slug)}">
-      ${p.cover ? `<img class="post-cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt || p.title)}" width="1200" height="630" loading="lazy" decoding="async">` : ""}
-      <div class="post-meta">${fmtDate(p.date)} · ${readTime(p)}</div>
-      <h3>${esc(p.title)}</h3>
-      <p class="muted" style="margin:0">${esc(p.excerpt)}</p>
+  const postCard = (p) => {
+    const l = uiLang, t = loc(p, l);
+    return `
+    <a class="card post-card reveal"${l === "bn" && p.bn ? ' lang="bn"' : ""} href="${postFile(p, l)}">
+      ${p.cover ? `<img class="post-cover" src="${esc(p.cover)}" alt="${esc(t.coverAlt || t.title)}" width="1200" height="630" loading="lazy" decoding="async">` : ""}
+      <div class="post-meta">${fmtPostDate(p.date, l)} · ${readTime(p, l)}</div>
+      <h3>${esc(t.title)}</h3>
+      <p class="muted" style="margin:0">${esc(t.excerpt)}</p>
       ${chips(p.tags)}
     </a>`;
+  };
   const pkgCard = (k) => `
     <article class="card pkg reveal">
       <div class="pkg-icon">${k.icon}</div>
@@ -263,38 +290,33 @@
   /* ---------- BLOG ---------- */
   R.blog = () => {
     const tags = [...new Set(S.posts.flatMap((p) => p.tags))];
+    const L = T[lang];
     return `
-    ${head("Blog", "Posts & notes", "Notes from IT, networking and my research journey.")}
+    <div${lang === "bn" ? ' lang="bn"' : ""}>
+    ${head("Blog", L.blogTitle, L.blogLead)}
     <section class="section"><div class="container">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="blog.html?lang=en" data-lang="en" hreflang="en" lang="en" class="${lang === "en" ? "on" : ""}">English</a>
+        <a href="blog.html?lang=bn" data-lang="bn" hreflang="bn" lang="bn" class="${lang === "bn" ? "on" : ""}">বাংলা</a>
+      </nav>
       <div class="section-head">
-        <input class="search" id="q" type="search" placeholder="Search posts…" aria-label="Search posts">
-        <div class="chips" id="tagFilters"><button class="chip on" data-f="all">All</button>${tags.map((t) => `<button class="chip" data-f="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+        <input class="search" id="q" type="search" placeholder="${esc(L.search)}" aria-label="${esc(L.search)}">
+        <div class="chips" id="tagFilters"><button class="chip on" data-f="all">${esc(L.all)}</button>${tags.map((t) => `<button class="chip" data-f="${esc(t)}">${esc(t)}</button>`).join("")}</div>
       </div>
       <div class="grid g3" id="postList"></div>
-      <div class="empty" id="noPosts" hidden>No posts match your search.</div>
-    </div></section>`;
+      <div class="empty" id="noPosts" hidden>${esc(L.none)}</div>
+    </div></section>
+    </div>`;
   };
 
+  // Old dynamic URL (post.html?id=slug): send visitors to the static, shareable page.
   R.post = () => {
     const id = new URLSearchParams(location.search).get("id");
     const p = S.posts.find((x) => x.slug === id);
     if (!p) return `${head("Blog", "Post not found")}<section class="section"><div class="container"><a class="btn btn-primary" href="blog.html">← Back to blog</a></div></section>`;
-    document.title = p.title + " | " + S.name;
-    const body = p.body.map((b) =>
-      b.t === "h" ? `<h2>${esc(b.v)}</h2>`
-      : b.t === "ul" ? `<ul>${b.v.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`
-      : b.t === "img" ? `<figure class="post-figure"><img src="${esc(b.src)}" alt="${esc(b.alt || "")}" loading="lazy" decoding="async">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`
-      : `<p>${esc(b.v)}</p>`).join("");
-    const cover = p.cover ? `<img class="post-cover post-cover-lg" src="${esc(p.cover)}" alt="${esc(p.coverAlt || p.title)}" width="1200" height="630" decoding="async">` : "";
-    return `
-    <section class="page-hero"><div class="container article">
-      <a href="blog.html">← All posts</a>
-      <h1 style="font-size:clamp(2rem,5vw,3rem);margin-top:16px">${esc(p.title)}</h1>
-      <div class="post-meta">${fmtDate(p.date)} · ${readTime(p)}</div>${chips(p.tags)}
-    </div></section>
-    <section class="section"><div class="container article">${cover}${body}
-      <div class="btn-row"><a class="btn btn-ghost" href="blog.html">← More posts</a><a class="btn btn-primary" href="contact.html">Get in touch</a></div>
-    </div></section>`;
+    const target = postFile(p, lang);
+    location.replace(target);
+    return `${head("Blog", "Opening the post…")}<section class="section"><div class="container"><a class="btn btn-primary" href="${target}">Open the post →</a></div></section>`;
   };
 
   /* ---------- RESUME ---------- */
@@ -366,7 +388,7 @@
       </form>
     </div></section>`;
 
-  app.innerHTML = (R[page] || R.home)();
+  if (page !== "post-static") app.innerHTML = (R[page] || R.home)();
 
   /* ---------- Page interactions ---------- */
   if (page === "blog") {
@@ -375,7 +397,7 @@
     const paint = () => {
       const ps = S.posts.filter((p) =>
         (tag === "all" || p.tags.includes(tag)) &&
-        (p.title + " " + p.excerpt + " " + p.tags.join(" ")).toLowerCase().includes(q));
+        (loc(p, lang).title + " " + loc(p, lang).excerpt + " " + p.tags.join(" ")).toLowerCase().includes(q));
       list.innerHTML = ps.map(postCard).join("");
       none.hidden = ps.length > 0;
       window.UI.after();
@@ -387,6 +409,8 @@
       document.querySelectorAll("#tagFilters .chip").forEach((c) => c.classList.toggle("on", c === b));
       paint();
     });
+    document.querySelectorAll(".lang-switch a").forEach((a) =>
+      a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {} }));
     paint();
   }
 

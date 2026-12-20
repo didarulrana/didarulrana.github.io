@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://didarulrana.github.io/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://didarulrana.github.io/about.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://didarulrana.github.io/experience.html</loc><lastmod>2026-12-20</lastmod></url>
@@ -9,7 +9,44 @@
   <url><loc>https://didarulrana.github.io/resume.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://didarulrana.github.io/blog.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://didarulrana.github.io/contact.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://didarulrana.github.io/post.html?id=mikrotik-dual-isp-failover-load-balancing</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://didarulrana.github.io/post.html?id=office-network-setup-checklist</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://didarulrana.github.io/post.html?id=mikrotik-security-checklist</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://didarulrana.github.io/blog-mikrotik-dual-isp-failover-load-balancing.html</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-mikrotik-dual-isp-failover-load-balancing.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-mikrotik-dual-isp-failover-load-balancing.html"/>
+  </url>
+  <url><loc>https://didarulrana.github.io/bn-blog-mikrotik-dual-isp-failover-load-balancing.html</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-mikrotik-dual-isp-failover-load-balancing.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-mikrotik-dual-isp-failover-load-balancing.html"/>
+  </url>
+  <url><loc>https://didarulrana.github.io/blog-office-network-setup-checklist.html</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-office-network-setup-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-office-network-setup-checklist.html"/>
+  </url>
+  <url><loc>https://didarulrana.github.io/bn-blog-office-network-setup-checklist.html</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-office-network-setup-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-office-network-setup-checklist.html"/>
+  </url>
+  <url><loc>https://didarulrana.github.io/blog-mikrotik-security-checklist.html</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-mikrotik-security-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-mikrotik-security-checklist.html"/>
+  </url>
+  <url><loc>https://didarulrana.github.io/bn-blog-mikrotik-security-checklist.html</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-mikrotik-security-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-mikrotik-security-checklist.html"/>
+  </url>
+  <url><loc>https://didarulrana.github.io/blog-welcome.html</loc><lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-welcome.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-welcome.html"/>
+  </url>
+  <url><loc>https://didarulrana.github.io/bn-blog-welcome.html</loc><lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-welcome.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-welcome.html"/>
+  </url>
+  <url><loc>https://didarulrana.github.io/blog-network-down-checklist.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-network-down-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-network-down-checklist.html"/>
+  </url>
+  <url><loc>https://didarulrana.github.io/bn-blog-network-down-checklist.html</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-network-down-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-network-down-checklist.html"/>
+  </url>
 </urlset>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MikroTik dual ISP setup: failover or load balancing? | Didarul Islam Rana</title>
+  <meta name="description" content="Two internet lines in one office: how to choose between failover and load sharing, and the checks that stop a dead line from taking everyone offline.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://didarulrana.github.io/blog-mikrotik-dual-isp-failover-load-balancing.html">
+  <link rel="alternate" hreflang="en" href="https://didarulrana.github.io/blog-mikrotik-dual-isp-failover-load-balancing.html">
+  <link rel="alternate" hreflang="bn" href="https://didarulrana.github.io/bn-blog-mikrotik-dual-isp-failover-load-balancing.html">
+  <link rel="alternate" hreflang="x-default" href="https://didarulrana.github.io/blog-mikrotik-dual-isp-failover-load-balancing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Didarul Islam Rana">
+  <meta property="og:title" content="MikroTik dual ISP setup: failover or load balancing?">
+  <meta property="og:description" content="Two internet lines in one office: how to choose between failover and load sharing, and the checks that stop a dead line from taking everyone offline.">
+  <meta property="og:url" content="https://didarulrana.github.io/blog-mikrotik-dual-isp-failover-load-balancing.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bn_BD">
+  <meta property="og:image" content="https://didarulrana.github.io/assets/blog/mikrotik-dual-isp-failover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diagram of a MikroTik router connected to two ISPs, with the primary line active and the second line on standby, feeding an office LAN">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:tag" content="MikroTik">
+  <meta property="article:tag" content="Networking">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MikroTik dual ISP setup: failover or load balancing?">
+  <meta name="twitter:description" content="Two internet lines in one office: how to choose between failover and load sharing, and the checks that stop a dead line from taking everyone offline.">
+  <meta name="twitter:image" content="https://didarulrana.github.io/assets/blog/mikrotik-dual-isp-failover.png">
+  <meta name="theme-color" content="#0a0e14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MikroTik dual ISP setup: failover or load balancing?","description":"Two internet lines in one office: how to choose between failover and load sharing, and the checks that stop a dead line from taking everyone offline.","image":"https://didarulrana.github.io/assets/blog/mikrotik-dual-isp-failover.png","inLanguage":"en","datePublished":"2026-12-20","dateModified":"2026-12-20","keywords":"MikroTik, Networking","mainEntityOfPage":"https://didarulrana.github.io/blog-mikrotik-dual-isp-failover-load-balancing.html","author":{"@type":"Person","name":"Didarul Islam Rana","url":"https://didarulrana.github.io/"}}</script>
+</head>
+<body data-page="post-static" data-lang="en">
+  <main id="app">
+    <section class="page-hero"><div class="container article" lang="en">
+      <a href="blog.html?lang=en">← All posts</a>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="blog-mikrotik-dual-isp-failover-load-balancing.html" hreflang="en" lang="en" class="on" aria-current="page">English</a>
+        <a href="bn-blog-mikrotik-dual-isp-failover-load-balancing.html" hreflang="bn" lang="bn">বাংলা</a>
+      </nav>
+      <h1 style="font-size:clamp(2rem,5vw,3rem);margin-top:16px">MikroTik dual ISP setup: failover or load balancing?</h1>
+      <div class="post-meta">20 Dec 2026 · 2 min read</div><div class="chips"><span class="chip">MikroTik</span><span class="chip">Networking</span></div>
+    </div></section>
+    <section class="section"><div class="container article" lang="en">
+      <img class="post-cover post-cover-lg" src="assets/blog/mikrotik-dual-isp-failover.svg" alt="Diagram of a MikroTik router connected to two ISPs, with the primary line active and the second line on standby, feeding an office LAN" width="1200" height="630" decoding="async">
+      <p>Many offices in Dhaka run two internet connections from two different ISPs. Having two lines does not help by itself. The router has to know when one line is really dead and what to do about it. On MikroTik RouterOS there are two common designs, and they solve different problems.</p>
+      <h2>First decide what you need</h2>
+      <ul><li>Failover: one line carries all traffic and the second line waits as a backup. Simple, predictable, and enough for most small offices.</li><li>Load sharing: both lines carry traffic at the same time, so you use the bandwidth you pay for on both. More setup, more things to test.</li></ul>
+      <h2>Failover that actually detects a dead line</h2>
+      <p>Add a default route through each ISP gateway and give the backup route a higher distance, so the primary line wins while it works. The important part is the health check. A gateway can answer on the local link while the ISP has no internet behind it, so a route that only checks the gateway will keep sending traffic into a dead line.</p>
+      <ul><li>Turn on check-gateway (ping) on the routes so the router notices when the gateway stops answering.</li><li>For a stricter test, use recursive routing that tracks a public address through each ISP, so the route is only valid while the internet beyond the gateway responds.</li><li>Make sure each WAN interface has its own masquerade (NAT) rule, otherwise traffic that switches lines will not get through.</li></ul>
+      <h2>Sharing the load across two lines</h2>
+      <ul><li>ECMP is the simplest method: one default route listing both gateways. Connections are spread across the lines, but it handles two lines of different speeds poorly.</li><li>PCC (per connection classifier) with mangle rules and routing marks gives you control. You can weight the lines, for example in proportion to a faster and a slower package, and keep each connection on the same line from start to finish.</li><li>Keep each connection on one line. Spreading a single connection across two ISPs breaks many websites, banking pages and VPNs.</li></ul>
+      <h2>Things that are easy to miss</h2>
+      <ul><li>Test by unplugging each WAN cable in turn, and check that browsing recovers by itself.</li><li>FastTrack can bypass mangle rules, so confirm your routing marks still apply once FastTrack is on.</li><li>Use DNS servers that are reachable through both lines.</li><li>Watch router CPU load after you switch on mangle and queues, and size the router for the traffic.</li></ul>
+      <p>I configure MikroTik routers for routing, bandwidth management and security in my work. If your office needs a dual ISP setup, you can reach me through the contact page.</p>
+      <div class="btn-row"><a class="btn btn-ghost" href="blog.html?lang=en">← More posts</a><a class="btn btn-primary" href="contact.html">Get in touch</a></div>
+    </div></section>
+  </main>
+  <script src="data/site.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
