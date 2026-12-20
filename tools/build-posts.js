@@ -23,8 +23,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const loc = (p, l) => (l === "bn" && p.bn ? p.bn : p);
 const fileOf = (p, l) => (l === "bn" ? "bn-blog-" : "blog-") + p.slug + ".html";
 const T = {
-  en: { all: "← All posts", more: "← More posts", contact: "Get in touch", read: (n) => n + " min read", locale: "en_US", date: (d) => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) },
-  bn: { all: "← সব পোস্ট", more: "← আরও পোস্ট", contact: "যোগাযোগ করুন", read: (n) => n.toLocaleString("bn-BD") + " মিনিটের পড়া", locale: "bn_BD", date: (d) => new Date(d + "T00:00:00").toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }) }
+  en: { shareLabel: "Share this post", copy: "Copy link", copied: "Link copied", native: "Share", all: "← All posts", more: "← More posts", contact: "Get in touch", read: (n) => n + " min read", locale: "en_US", date: (d) => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) },
+  bn: { shareLabel: "পোস্টটি শেয়ার করুন", copy: "লিংক কপি করুন", copied: "লিংক কপি হয়েছে", native: "শেয়ার", all: "← সব পোস্ট", more: "← আরও পোস্ট", contact: "যোগাযোগ করুন", read: (n) => n.toLocaleString("bn-BD") + " মিনিটের পড়া", locale: "bn_BD", date: (d) => new Date(d + "T00:00:00").toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }) }
 };
 const minutes = (t, l) => Math.max(1, Math.round(t.body.map((b) => (Array.isArray(b.v) ? b.v.join(" ") : b.v || "")).join(" ").split(/\s+/).length / (l === "bn" ? 160 : 200)));
 const chips = (a) => (a && a.length ? `<div class="chips">${a.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : "");
@@ -33,6 +33,36 @@ const blocks = (body) => body.map((b) =>
   : b.t === "ul" ? `<ul>${b.v.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`
   : b.t === "img" ? `<figure class="post-figure"><img src="${esc(b.src)}" alt="${esc(b.alt || "")}" loading="lazy" decoding="async">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`
   : `<p>${esc(b.v)}</p>`).join("\n      ");
+
+// Icons: Facebook / WhatsApp / LinkedIn come from js/main.js so they match the rest of the site.
+const ICON = (() => {
+  try {
+    const m = fs.readFileSync(path.join(root, "js/main.js"), "utf8").match(/const ICON = (\{[\s\S]*?\n  \})\s*;/);
+    return m ? vm.runInNewContext("(" + m[1] + ")") : {};
+  } catch (e) { return {}; }
+})();
+const svg = (inner, fill) => `<svg viewBox="0 0 24 24" width="18" height="18" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${inner}</svg>`;
+const SHARE_ICON = {
+  x: svg('<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>', true),
+  link: svg('<path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 4.4"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.33-1.3"/>'),
+  share: svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>')
+};
+const small = (s) => (s || "").replace(/width="\d+" height="\d+"/, 'width="18" height="18"');
+function shareHtml(url, title, l, compact) {
+  const tr = T[l], u = encodeURIComponent(url), tt = encodeURIComponent(title);
+  const a = (href, label, icon, text) =>
+    `<a class="share-btn" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}">${icon}<span class="share-txt">${esc(text)}</span></a>`;
+  return `<div class="share${compact ? " share-compact" : ""}" data-url="${esc(url)}" data-title="${esc(title)}" data-copied="${esc(tr.copied)}">
+        ${compact ? "" : `<span class="share-label">${esc(tr.shareLabel)}</span>`}
+        ${a("https://www.facebook.com/sharer/sharer.php?u=" + u, "Share on Facebook", small(ICON.facebook), "Facebook")}
+        ${a("https://wa.me/?text=" + encodeURIComponent(title + "\n" + url), "Share on WhatsApp", small(ICON.whatsapp), "WhatsApp")}
+        ${a("https://www.linkedin.com/sharing/share-offsite/?url=" + u, "Share on LinkedIn", small(ICON.linkedin), "LinkedIn")}
+        ${a("https://x.com/intent/post?url=" + u + "&text=" + tt, "Share on X", SHARE_ICON.x, "X")}
+        <button type="button" class="share-btn" data-copy aria-label="${esc(tr.copy)}">${SHARE_ICON.link}<span class="share-txt">${esc(tr.copy)}</span></button>
+        <button type="button" class="share-btn" data-native aria-label="${esc(tr.native)}" hidden>${SHARE_ICON.share}<span class="share-txt">${esc(tr.native)}</span></button>
+        <span class="share-note" role="status" aria-live="polite"></span>
+      </div>`;
+}
 
 function pageHtml(p, l) {
   const t = loc(p, l), tr = T[l];
@@ -98,9 +128,11 @@ ${(p.tags || []).map((x) => `  <meta property="article:tag" content="${esc(x)}">
       ${sw}
       <h1 style="font-size:clamp(2rem,5vw,3rem);margin-top:16px">${esc(t.title)}</h1>
       <div class="post-meta">${tr.date(p.date)} · ${tr.read(minutes(t, l))}</div>${chips(p.tags)}
+      ${shareHtml(url, t.title, l, true)}
     </div></section>
     <section class="section"><div class="container article" lang="${l}">
       ${p.cover ? `<img class="post-cover post-cover-lg" src="${esc(p.cover)}" alt="${esc(t.coverAlt || t.title)}" width="1200" height="630" decoding="async">\n      ` : ""}${blocks(t.body)}
+      ${shareHtml(url, t.title, l, false)}
       <div class="btn-row"><a class="btn btn-ghost" href="blog.html?lang=${l}">${tr.more}</a><a class="btn btn-primary" href="contact.html">${tr.contact}</a></div>
     </div></section>
   </main>

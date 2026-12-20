@@ -414,6 +414,29 @@
     paint();
   }
 
+  if (page === "post-static") {
+    const canShare = typeof navigator.share === "function";
+    document.querySelectorAll(".share [data-native]").forEach((b) => { if (canShare) b.hidden = false; });
+    let noteTimer;
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-copy],[data-native]");
+      if (!b) return;
+      const box = b.closest(".share"), url = box.dataset.url, title = box.dataset.title;
+      if (b.hasAttribute("data-native")) { try { await navigator.share({ title, url }); } catch (err) {} return; }
+      let ok = false;
+      try { await navigator.clipboard.writeText(url); ok = true; } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = url; ta.style.cssText = "position:fixed;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (e2) {}
+        ta.remove();
+      }
+      document.querySelectorAll(".share-note").forEach((n) => { n.textContent = ok ? box.dataset.copied : ""; });
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => document.querySelectorAll(".share-note").forEach((n) => { n.textContent = ""; }), 2500);
+    });
+  }
+
   if (page === "certifications" && certs.length) {
     const list = document.getElementById("certList"), dlg = document.getElementById("certDlg");
     const $ = (id) => document.getElementById(id);
