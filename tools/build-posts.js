@@ -76,7 +76,8 @@ function pageHtml(p, l) {
     headline: t.title, description: t.excerpt, image: ogImg, inLanguage: l,
     datePublished: p.date, dateModified: p.date, keywords: (p.tags || []).join(", "),
     mainEntityOfPage: url,
-    author: { "@type": "Person", name: S.name, url: ORIGIN + "/" }
+    author: { "@type": "Person", "@id": ORIGIN + "/#person", name: S.name, url: ORIGIN + "/" },
+    publisher: { "@type": "Person", "@id": ORIGIN + "/#person", name: S.name }
   };
   const sw = p.bn ? `<nav class="lang-switch" aria-label="Language">
         <a href="${fileOf(p, "en")}" hreflang="en" lang="en"${l === "en" ? ' class="on" aria-current="page"' : ""}>English</a>
