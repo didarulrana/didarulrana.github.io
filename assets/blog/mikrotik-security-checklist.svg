@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <rect width="1200" height="630" fill="#0f151d"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#243142" stroke-width="2"/>
+  <text x="60" y="92" font-size="46" font-weight="700" fill="#e8eef5">MikroTik security checklist</text>
+  <text x="60" y="136" font-size="24" fill="#8d9bad">Eight quick settings for every new router</text>
+
+  <!-- shield -->
+  <path d="M185 190 L310 232 V345 C310 430 255 478 185 508 C115 478 60 430 60 345 V232 Z" fill="#131b25" stroke="#f5a524" stroke-width="5"/>
+  <path d="M128 350 L172 394 L246 304" fill="none" stroke="#3ddc97" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- items: column 1 -->
+  <g>
+    <rect x="380" y="180" width="380" height="64" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+    <circle cx="414" cy="212" r="14" fill="#3ddc97"/><path d="M407 212 L412 217 L422 206" fill="none" stroke="#0f151d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="442" y="220" font-size="23" fill="#e8eef5">Update RouterOS</text>
+
+    <rect x="380" y="262" width="380" height="64" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+    <circle cx="414" cy="294" r="14" fill="#3ddc97"/><path d="M407 294 L412 299 L422 288" fill="none" stroke="#0f151d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="442" y="302" font-size="23" fill="#e8eef5">New admin user</text>
+
+    <rect x="380" y="344" width="380" height="64" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+    <circle cx="414" cy="376" r="14" fill="#3ddc97"/><path d="M407 376 L412 381 L422 370" fill="none" stroke="#0f151d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="442" y="384" font-size="23" fill="#e8eef5">Disable unused services</text>
+
+    <rect x="380" y="426" width="380" height="64" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+    <circle cx="414" cy="458" r="14" fill="#3ddc97"/><path d="M407 458 L412 463 L422 452" fill="none" stroke="#0f151d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="442" y="466" font-size="23" fill="#e8eef5">Restrict Winbox / SSH</text>
+  </g>
+
+  <!-- items: column 2 -->
+  <g>
+    <rect x="790" y="180" width="370" height="64" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+    <circle cx="824" cy="212" r="14" fill="#3ddc97"/><path d="M817 212 L822 217 L832 206" fill="none" stroke="#0f151d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="852" y="220" font-size="23" fill="#e8eef5">Firewall input rules</text>
+
+    <rect x="790" y="262" width="370" height="64" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+    <circle cx="824" cy="294" r="14" fill="#3ddc97"/><path d="M817 294 L822 299 L832 288" fill="none" stroke="#0f151d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="852" y="302" font-size="23" fill="#e8eef5">Neighbor discovery off</text>
+
+    <rect x="790" y="344" width="370" height="64" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+    <circle cx="824" cy="376" r="14" fill="#3ddc97"/><path d="M817 376 L822 381 L832 370" fill="none" stroke="#0f151d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="852" y="384" font-size="23" fill="#e8eef5">Remote DNS requests off</text>
+
+    <rect x="790" y="426" width="370" height="64" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+    <circle cx="824" cy="458" r="14" fill="#3ddc97"/><path d="M817 458 L822 463 L832 452" fill="none" stroke="#0f151d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="852" y="466" font-size="23" fill="#e8eef5">Backup the config</text>
+  </g>
+
+  <!-- note -->
+  <rect x="380" y="535" width="780" height="56" rx="14" fill="#131b25" stroke="#243142"/>
+  <text x="770" y="571" font-size="22" fill="#e8eef5" text-anchor="middle">A few minutes of work closes the most common ways in</text>
+</svg>

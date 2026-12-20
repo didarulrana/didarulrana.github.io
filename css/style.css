@@ -157,6 +157,11 @@ button.chip.on, button.chip:hover { color: var(--accent-ink); background: var(--
 .article h2 { margin-top: 1.6em; font-size: 1.5rem; }
 .article ul { padding-left: 22px; }
 .article li { margin-bottom: 8px; }
+.post-cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: #0f151d; }
+.post-cover-lg { margin: 0 0 26px; }
+.post-figure { margin: 26px 0; }
+.post-figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.post-figure figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 
 /* ---------- Certifications ---------- */
 .cert-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: left; font: inherit; color: var(--text); width: 100%; }

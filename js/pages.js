@@ -17,6 +17,7 @@
   };
   const postCard = (p) => `
     <a class="card post-card reveal" href="post.html?id=${encodeURIComponent(p.slug)}">
+      ${p.cover ? `<img class="post-cover" src="${esc(p.cover)}" alt="${esc(p.coverAlt || p.title)}" width="1200" height="630" loading="lazy" decoding="async">` : ""}
       <div class="post-meta">${fmtDate(p.date)} · ${readTime(p)}</div>
       <h3>${esc(p.title)}</h3>
       <p class="muted" style="margin:0">${esc(p.excerpt)}</p>
@@ -280,14 +281,18 @@
     if (!p) return `${head("Blog", "Post not found")}<section class="section"><div class="container"><a class="btn btn-primary" href="blog.html">← Back to blog</a></div></section>`;
     document.title = p.title + " | " + S.name;
     const body = p.body.map((b) =>
-      b.t === "h" ? `<h2>${esc(b.v)}</h2>` : b.t === "ul" ? `<ul>${b.v.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : `<p>${esc(b.v)}</p>`).join("");
+      b.t === "h" ? `<h2>${esc(b.v)}</h2>`
+      : b.t === "ul" ? `<ul>${b.v.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`
+      : b.t === "img" ? `<figure class="post-figure"><img src="${esc(b.src)}" alt="${esc(b.alt || "")}" loading="lazy" decoding="async">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`
+      : `<p>${esc(b.v)}</p>`).join("");
+    const cover = p.cover ? `<img class="post-cover post-cover-lg" src="${esc(p.cover)}" alt="${esc(p.coverAlt || p.title)}" width="1200" height="630" decoding="async">` : "";
     return `
     <section class="page-hero"><div class="container article">
       <a href="blog.html">← All posts</a>
       <h1 style="font-size:clamp(2rem,5vw,3rem);margin-top:16px">${esc(p.title)}</h1>
       <div class="post-meta">${fmtDate(p.date)} · ${readTime(p)}</div>${chips(p.tags)}
     </div></section>
-    <section class="section"><div class="container article">${body}
+    <section class="section"><div class="container article">${cover}${body}
       <div class="btn-row"><a class="btn btn-ghost" href="blog.html">← More posts</a><a class="btn btn-primary" href="contact.html">Get in touch</a></div>
     </div></section>`;
   };

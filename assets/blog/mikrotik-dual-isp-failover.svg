@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <rect width="1200" height="630" fill="#0f151d"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#243142" stroke-width="2"/>
+  <text x="60" y="92" font-size="46" font-weight="700" fill="#e8eef5">Dual ISP on MikroTik</text>
+  <text x="60" y="136" font-size="24" fill="#8d9bad">Failover or load sharing, with a health check</text>
+
+  <!-- links -->
+  <path d="M290 245 L470 320" stroke="#3ddc97" stroke-width="5" fill="none"/>
+  <path d="M290 445 L470 375" stroke="#4aa3ff" stroke-width="5" fill="none" stroke-dasharray="14 10"/>
+  <path d="M740 347 L900 347" stroke="#e8eef5" stroke-width="5" fill="none"/>
+
+  <!-- ISP 1 -->
+  <rect x="60" y="200" width="230" height="90" rx="16" fill="#131b25" stroke="#3ddc97" stroke-width="3"/>
+  <text x="175" y="241" font-size="30" font-weight="700" fill="#e8eef5" text-anchor="middle">ISP 1</text>
+  <text x="175" y="272" font-size="20" fill="#3ddc97" text-anchor="middle">Primary line</text>
+
+  <!-- ISP 2 -->
+  <rect x="60" y="400" width="230" height="90" rx="16" fill="#131b25" stroke="#4aa3ff" stroke-width="3"/>
+  <text x="175" y="441" font-size="30" font-weight="700" fill="#e8eef5" text-anchor="middle">ISP 2</text>
+  <text x="175" y="472" font-size="20" fill="#4aa3ff" text-anchor="middle">Backup / second line</text>
+
+  <!-- Router -->
+  <rect x="470" y="262" width="270" height="170" rx="18" fill="#19232f" stroke="#f5a524" stroke-width="4"/>
+  <text x="605" y="323" font-size="32" font-weight="700" fill="#f5a524" text-anchor="middle">MikroTik</text>
+  <text x="605" y="357" font-size="22" fill="#e8eef5" text-anchor="middle">RouterOS</text>
+  <text x="605" y="396" font-size="19" fill="#8d9bad" text-anchor="middle">check-gateway · NAT</text>
+
+  <!-- LAN -->
+  <rect x="900" y="262" width="250" height="170" rx="18" fill="#131b25" stroke="#243142" stroke-width="3"/>
+  <text x="1025" y="322" font-size="30" font-weight="700" fill="#e8eef5" text-anchor="middle">Office LAN</text>
+  <text x="1025" y="358" font-size="20" fill="#8d9bad" text-anchor="middle">Staff PCs</text>
+  <text x="1025" y="386" font-size="20" fill="#8d9bad" text-anchor="middle">Wi-Fi · Servers</text>
+
+  <!-- labels on links -->
+  <text x="345" y="262" font-size="20" font-weight="600" fill="#3ddc97" transform="rotate(21 345 262)">active</text>
+  <text x="304" y="474" font-size="19" font-weight="600" fill="#4aa3ff" transform="rotate(-21 304 474)">standby or shared</text>
+
+  <!-- note -->
+  <rect x="60" y="535" width="1090" height="56" rx="14" fill="#131b25" stroke="#243142"/>
+  <text x="605" y="571" font-size="22" fill="#e8eef5" text-anchor="middle">Dead line detected by ping, traffic moves to the other ISP automatically</text>
+</svg>

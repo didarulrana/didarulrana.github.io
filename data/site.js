@@ -372,6 +372,8 @@ window.SITE = {
   posts: [
     {
       slug: "mikrotik-dual-isp-failover-load-balancing",
+      cover: "assets/blog/mikrotik-dual-isp-failover.svg",
+      coverAlt: "Diagram of a MikroTik router connected to two ISPs, with the primary line active and the second line on standby, feeding an office LAN",
       title: "MikroTik dual ISP setup: failover or load balancing?",
       date: "2026-12-20",
       tags: ["MikroTik", "Networking"],
@@ -408,6 +410,8 @@ window.SITE = {
     },
     {
       slug: "office-network-setup-checklist",
+      cover: "assets/blog/office-network-plan.svg",
+      coverAlt: "Office network plan: internet to router and firewall to managed switch, split into staff, guest Wi-Fi, CCTV and server VLANs",
       title: "Office network setup checklist: what to plan before you buy hardware",
       date: "2026-12-20",
       tags: ["Networking", "IT Support"],
@@ -452,6 +456,8 @@ window.SITE = {
     },
     {
       slug: "mikrotik-security-checklist",
+      cover: "assets/blog/mikrotik-security-checklist.svg",
+      coverAlt: "Shield with a checklist of eight MikroTik security settings: updates, admin user, services, Winbox and SSH, firewall, neighbor discovery, DNS and backups",
       title: "MikroTik security checklist for every new router",
       date: "2026-12-20",
       tags: ["MikroTik", "Security"],
@@ -482,6 +488,8 @@ window.SITE = {
     },
     {
       slug: "welcome",
+      cover: "assets/blog/welcome-portfolio.svg",
+      coverAlt: "Welcome banner for the portfolio of Didarul Islam Rana, IT and Network Systems Engineer in Dhaka",
       title: "Welcome to my new portfolio",
       date: "2026-12-15",
       tags: ["Update"],
@@ -499,6 +507,8 @@ window.SITE = {
     },
     {
       slug: "network-down-checklist",
+      cover: "assets/blog/network-down-checklist.svg",
+      coverAlt: "Six-step order for troubleshooting a network outage: physical, gateway, router, WAN, DNS and traffic",
       title: "A practical checklist for when the network goes down",
       date: "2026-12-14",
       tags: ["Networking", "Troubleshooting"],

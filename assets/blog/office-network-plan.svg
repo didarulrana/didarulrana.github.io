@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <rect width="1200" height="630" fill="#0f151d"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#243142" stroke-width="2"/>
+  <text x="60" y="92" font-size="46" font-weight="700" fill="#e8eef5">Office network plan</text>
+  <text x="60" y="136" font-size="24" fill="#8d9bad">Split the network by role with VLANs</text>
+
+  <!-- chain -->
+  <path d="M230 290 L280 290" stroke="#e8eef5" stroke-width="4"/>
+  <path d="M500 290 L550 290" stroke="#e8eef5" stroke-width="4"/>
+  <!-- switch to VLANs -->
+  <path d="M770 290 L830 290" stroke="#e8eef5" stroke-width="4"/>
+  <path d="M830 205 L830 475" stroke="#e8eef5" stroke-width="4"/>
+  <path d="M830 205 L870 205 M830 290 L870 290 M830 375 L870 375 M830 475 L870 475" stroke="#e8eef5" stroke-width="4"/>
+
+  <!-- Internet -->
+  <rect x="60" y="250" width="170" height="80" rx="16" fill="#131b25" stroke="#243142" stroke-width="3"/>
+  <text x="145" y="299" font-size="28" font-weight="700" fill="#e8eef5" text-anchor="middle">Internet</text>
+
+  <!-- Router -->
+  <rect x="280" y="250" width="220" height="80" rx="16" fill="#19232f" stroke="#f5a524" stroke-width="4"/>
+  <text x="390" y="288" font-size="26" font-weight="700" fill="#f5a524" text-anchor="middle">Router</text>
+  <text x="390" y="316" font-size="19" fill="#e8eef5" text-anchor="middle">+ firewall</text>
+
+  <!-- Switch -->
+  <rect x="550" y="250" width="220" height="80" rx="16" fill="#19232f" stroke="#4aa3ff" stroke-width="4"/>
+  <text x="660" y="288" font-size="23" font-weight="700" fill="#4aa3ff" text-anchor="middle">Managed switch</text>
+  <text x="660" y="316" font-size="19" fill="#e8eef5" text-anchor="middle">VLANs + PoE</text>
+
+  <!-- UPS -->
+  <rect x="280" y="370" width="220" height="64" rx="14" fill="#131b25" stroke="#3ddc97" stroke-width="3"/>
+  <text x="390" y="409" font-size="19" font-weight="600" fill="#3ddc97" text-anchor="middle">UPS + config backup</text>
+
+  <!-- VLANs -->
+  <rect x="870" y="170" width="290" height="70" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+  <text x="890" y="214" font-size="23" font-weight="700" fill="#e8eef5">VLAN 10</text>
+  <text x="1010" y="214" font-size="23" fill="#8d9bad">Staff</text>
+
+  <rect x="870" y="255" width="290" height="70" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+  <text x="890" y="299" font-size="23" font-weight="700" fill="#e8eef5">VLAN 20</text>
+  <text x="1010" y="299" font-size="23" fill="#8d9bad">Guest Wi-Fi</text>
+
+  <rect x="870" y="340" width="290" height="70" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+  <text x="890" y="384" font-size="23" font-weight="700" fill="#e8eef5">VLAN 30</text>
+  <text x="1010" y="384" font-size="23" fill="#8d9bad">CCTV</text>
+
+  <rect x="870" y="440" width="290" height="70" rx="14" fill="#131b25" stroke="#243142" stroke-width="3"/>
+  <text x="890" y="484" font-size="23" font-weight="700" fill="#e8eef5">VLAN 40</text>
+  <text x="1010" y="484" font-size="23" fill="#8d9bad">Servers</text>
+
+  <!-- note -->
+  <rect x="60" y="545" width="1100" height="56" rx="14" fill="#131b25" stroke="#243142"/>
+  <text x="610" y="581" font-size="22" fill="#e8eef5" text-anchor="middle">Plan addressing first, label every cable, document everything</text>
+</svg>
