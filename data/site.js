@@ -384,6 +384,368 @@ window.SITE = {
 
   posts: [
     {
+      "slug": "bangladesh-bank-cyber-attacks-how-to-stay-safe",
+      "cover": "assets/blog/bangladesh-bank-cyber-attacks-how-to-stay-safe.svg",
+      "coverAlt": "Bangladesh bank cyber attacks: what happened, how attacks work, and how customers stay safe",
+      "title": "Bangladesh bank cyber attacks: what happened, how they work, and how to stay safe",
+      "date": "2026-12-21",
+      "tags": [
+        "Cybersecurity",
+        "Banking",
+        "AI"
+      ],
+      "excerpt": "A plain-language summary of the December 2026 bank cyber incidents in Bangladesh: what has been reported, how such attacks work, the role of AI, and a practical safety checklist for customers.",
+      "body": [
+        {
+          "t": "p",
+          "v": "In December 2026, Bangladesh's banking sector has been dealing with a run of cyber incidents. Customers of at least two banks reported missing money, and many banks switched off apps, internet banking and transfers as a precaution. Reports differ on how serious it is, and the situation is still changing. This post sums up what has been reported so far, how attacks like these usually work, what role AI plays on both sides, and what you can do to protect your money."
+        },
+        {
+          "t": "p",
+          "v": "A note on sources: I am an IT professional, not a bank insider. Everything about the incidents comes from published news reports (listed at the end), and I mark where accounts disagree. The security advice is general good practice."
+        },
+        {
+          "t": "h",
+          "v": "What has been reported so far"
+        },
+        {
+          "t": "ul",
+          "v": [
+            "3 December: Islami Bank customers lost about Tk 38 lakh (Tk 3.8 million) from 76 accounts through internet banking, roughly Tk 50,000 per account. The bank refunded them. The bank has said customers had shared OTPs and that the case is unrelated to the later alert.",
+            "6 to 14 December: the national savings certificate online system went down, then was restored on 14 December.",
+            "9 December: the government's BGD e-GOV CIRT issued a critical alert about multi-stage intrusions into several state institutions, using weak or stolen passwords and unpatched, outdated systems. Some government sites were defaced to promote online gambling.",
+            "15 to 17 December: Sonali Bank halted services including SWIFT messaging, internet banking, RTGS and BEFTN, calling it a precaution. The bank says no attack has occurred. Core banking and ATMs kept working.",
+            "19 December: BDBL customers reported money leaving their accounts. One customer reported a transfer of Tk 10 lakh without any OTP, and the bank is investigating. The bank's managing director said internal security stopped the money from leaving the bank.",
+            "20 to 21 December: a long list of banks, including Agrani, Rupali, BRAC, City, UCB, Eastern, Dutch-Bangla, Bank Asia and others, suspended or restricted digital services. Depending on the count and date, reports put this at 17 to 25 banks, and bKash was also named."
+          ]
+        },
+        {
+          "t": "h",
+          "v": "What the official position is"
+        },
+        {
+          "t": "p",
+          "v": "Bangladesh Bank's spokesperson said that no bank has reported a major cyber attack or financial loss, and that no customer complaints of lost deposits have reached the central bank. He described the shutdowns as precautionary and said banks should keep services closed until security risks are fully addressed, because protecting deposits and personal data matters more than quick restoration. Prothom Alo, meanwhile, reported that more than 100 customers of two banks lost money. These accounts do not fit together neatly, and no total loss figure has been published."
+        },
+        {
+          "t": "p",
+          "v": "It is also not established that the bank thefts are linked to the attacks on government servers. Investigators have not publicly identified who is behind any of it."
+        },
+        {
+          "t": "h",
+          "v": "How attacks like these usually work"
+        },
+        {
+          "t": "p",
+          "v": "The details of each bank incident are not public. But the pattern in the CIRT alert and in common banking fraud shows a few repeating methods:"
+        },
+        {
+          "t": "ul",
+          "v": [
+            "Weak, reused or stolen passwords on websites and admin panels.",
+            "Known software flaws that were never patched, especially on old internet-facing systems.",
+            "Web shells and hidden accounts that let an intruder stay inside and move between servers.",
+            "Phishing and social engineering that tricks a customer into giving away an OTP or PIN.",
+            "SIM swap fraud, where the criminal takes over your phone number to receive your OTP.",
+            "Fake or modified banking apps sent through links, SMS or WhatsApp.",
+            "Weak points in third-party software and APIs that connect banks and payment systems."
+          ]
+        },
+        {
+          "t": "h",
+          "v": "The role of AI"
+        },
+        {
+          "t": "p",
+          "v": "AI now matters on both sides. On the attacker side, a Bangladesh Computer Council data centre director reportedly told The Financial Express that the attack on government systems used AI agents, which The Daily Star reported. The FBI warned on 5 December of a broader shift toward automated attacks. Whatever the exact method here, AI makes several things cheaper and faster for criminals:"
+        },
+        {
+          "t": "ul",
+          "v": [
+            "Writing convincing phishing messages in fluent Bangla and English, at scale.",
+            "Cloning a voice to pose as a bank officer or a family member on a call.",
+            "Scanning for vulnerable systems and trying stolen passwords automatically.",
+            "Fake documents, fake profile photos and fake customer-care pages."
+          ]
+        },
+        {
+          "t": "p",
+          "v": "On the defender side, AI helps banks spot what humans miss:"
+        },
+        {
+          "t": "ul",
+          "v": [
+            "Fraud detection that flags unusual transfers, such as a new device, odd hours or an amount far above normal.",
+            "Analysing huge volumes of logs to find the quiet signs of an intruder.",
+            "Prioritising which software patches to apply first.",
+            "Detecting phishing pages and fake apps faster."
+          ]
+        },
+        {
+          "t": "p",
+          "v": "But AI is not a shield by itself. A Bangladesh Institute of Bank Management survey of 34 banks, reported by The Daily Star, found that only 31% regularly test incident-response plans for banking apps, 44% monitor API traffic in real time, and 34% continuously watch third-party API risks. Basics like patching, strong authentication and monitoring still decide most outcomes, and smarter tools only help if those basics are in place."
+        },
+        {
+          "t": "h",
+          "v": "What banks and IT teams should do"
+        },
+        {
+          "t": "ul",
+          "v": [
+            "Patch internet-facing systems and retire outdated legacy software.",
+            "Use multi-factor authentication on all admin panels and remove default or shared accounts.",
+            "Segment the network so one breached server cannot reach core banking.",
+            "Monitor logins, transactions and API traffic in real time, with alerts a human actually reads.",
+            "Review third-party software and vendors that connect to payment systems.",
+            "Practise the incident-response plan before an incident, not during one.",
+            "Keep offline, tested backups."
+          ]
+        },
+        {
+          "t": "h",
+          "v": "How customers can stay safe"
+        },
+        {
+          "t": "ul",
+          "v": [
+            "Never share your OTP, PIN or password with anyone, including someone who says they are from the bank. A real bank officer will not ask for an OTP.",
+            "Use a different strong password for each account and turn on two-factor authentication, preferably with an authenticator app or passkey.",
+            "Call the bank's official hotline from its website or the back of your card. Do not call a number sent in a message.",
+            "Install banking apps only from Google Play or the App Store, never from a link, SMS or WhatsApp file.",
+            "Do not click links in unexpected messages, even ones that look like the bank's.",
+            "If your phone suddenly loses network for no reason, call your mobile operator at once. It can be a sign of SIM swap fraud.",
+            "Set transaction limits and alerts on your app and check your statement often.",
+            "Keep your phone locked and updated, and log out on shared computers.",
+            "Be careful with voice calls too. AI can copy a voice, so confirm any urgent money request through a second channel."
+          ]
+        },
+        {
+          "t": "h",
+          "v": "If you think money has been taken"
+        },
+        {
+          "t": "ul",
+          "v": [
+            "Call your bank's hotline immediately and ask to block the card, wallet or account.",
+            "Follow up in writing and keep the transaction ID, time and amount.",
+            "Change your banking, email and phone passwords from a clean device.",
+            "Contact your mobile operator if you suspect SIM swap.",
+            "Report the incident to the police cyber unit, and keep screenshots as evidence."
+          ]
+        },
+        {
+          "t": "h",
+          "v": "What to do while services are down"
+        },
+        {
+          "t": "p",
+          "v": "Many apps and online transfers are suspended until further notice, while ATMs and branches mostly keep working. For urgent needs, use a branch or ATM. Do not trust any message saying services are back and asking you to log in through a link. Check the bank's official page. Scammers will use this confusion."
+        },
+        {
+          "t": "h",
+          "v": "The takeaway"
+        },
+        {
+          "t": "p",
+          "v": "Whether the banks are suffering real breaches or acting out of caution, the lesson for all of us is the same: attackers go after the weakest link, and that link is often an old server, a reused password or a person under pressure. Keep your own basics strong, stay calm, and verify before you act."
+        },
+        {
+          "t": "p",
+          "v": "If you run a small office or business and want your network, passwords and accounts reviewed for basic security, you can contact me from the Contact page."
+        },
+        {
+          "t": "h",
+          "v": "Sources"
+        },
+        {
+          "t": "ul",
+          "v": [
+            "The Daily Star, Cyberattacks on banks and government servers: what's happened so far, what's next (21 Dec 2026)",
+            "The Daily Star, Customers lose digital access as 25 banks curb services (21 Dec 2026)",
+            "Prothom Alo, Cyberattacks on two banks: customers lose money (21 Dec 2026)",
+            "The Daily Ittefaq (BSS), No bank reports major cyber attack: BB (21 Dec 2026)"
+          ]
+        }
+      ],
+      "bn": {
+        "title": "বাংলাদেশে ব্যাংকে সাইবার হামলা: কী ঘটেছে, কীভাবে হয়, আর কীভাবে নিরাপদ থাকবেন",
+        "excerpt": "২০২৬ সালের ডিসেম্বরে বাংলাদেশের ব্যাংকগুলোতে সাইবার ঘটনার সহজ ভাষায় সারসংক্ষেপ: কী প্রকাশিত হয়েছে, এ ধরনের হামলা কীভাবে হয়, AI-এর ভূমিকা কী, আর গ্রাহকের জন্য বাস্তব নিরাপত্তা চেকলিস্ট।",
+        "coverAlt": "বাংলাদেশে ব্যাংকে সাইবার হামলা: কী ঘটেছে, হামলা কীভাবে হয়, আর গ্রাহক কীভাবে নিরাপদ থাকবেন",
+        "body": [
+          {
+            "t": "p",
+            "v": "২০২৬ সালের ডিসেম্বরে বাংলাদেশের ব্যাংকিং খাতে একের পর এক সাইবার ঘটনার খবর এসেছে। অন্তত দুটি ব্যাংকের গ্রাহক টাকা হারিয়েছেন বলে জানিয়েছেন, আর সতর্কতা হিসেবে অনেক ব্যাংক অ্যাপ, ইন্টারনেট ব্যাংকিং ও ট্রান্সফার বন্ধ করে দিয়েছে। ঘটনার গুরুত্ব নিয়ে বিভিন্ন প্রতিবেদনে ভিন্ন কথা আছে, পরিস্থিতিও বদলাচ্ছে। এই পোস্টে এ পর্যন্ত যা প্রকাশিত হয়েছে, এ ধরনের হামলা সাধারণত কীভাবে হয়, দুই পক্ষেই AI-এর ভূমিকা কী, আর আপনার টাকা সুরক্ষিত রাখতে কী করবেন তা তুলে ধরেছি।"
+          },
+          {
+            "t": "p",
+            "v": "তথ্যসূত্র নিয়ে একটি কথা: আমি একজন আইটি প্রফেশনাল, ব্যাংকের ভেতরের কেউ নই। ঘটনাগুলোর তথ্য সবই প্রকাশিত সংবাদ প্রতিবেদন থেকে নেওয়া (শেষে তালিকা আছে), আর যেখানে বিবরণ মেলে না সেখানে তা উল্লেখ করেছি। নিরাপত্তা পরামর্শগুলো সাধারণ ও প্রচলিত ভালো অভ্যাস।"
+          },
+          {
+            "t": "h",
+            "v": "এ পর্যন্ত যা জানা গেছে"
+          },
+          {
+            "t": "ul",
+            "v": [
+              "৩ ডিসেম্বর: ইসলামী ব্যাংকের ৭৬ জন গ্রাহকের হিসাব থেকে ইন্টারনেট ব্যাংকিংয়ের মাধ্যমে প্রায় ৩৮ লাখ টাকা চলে যায়, অর্থাৎ হিসাব প্রতি প্রায় ৫০ হাজার টাকা। ব্যাংক তা ফেরত দিয়েছে। ব্যাংকের বক্তব্য, গ্রাহকরা OTP শেয়ার করেছিলেন এবং ঘটনাটি পরের সতর্কতার সঙ্গে সম্পর্কিত নয়।",
+              "৬ থেকে ১৪ ডিসেম্বর: জাতীয় সঞ্চয়পত্রের অনলাইন সিস্টেম বন্ধ ছিল, ১৪ ডিসেম্বর চালু হয়।",
+              "৯ ডিসেম্বর: সরকারের BGD e-GOV CIRT একটি 'ক্রিটিক্যাল' সতর্কতা দেয়। তাতে বলা হয়, দুর্বল বা চুরি হওয়া পাসওয়ার্ড এবং প্যাচ না করা পুরোনো সিস্টেম ব্যবহার করে কয়েকটি সরকারি প্রতিষ্ঠানে একাধিক ধাপে অনুপ্রবেশ হয়েছে। কিছু সরকারি ওয়েবসাইটে অনলাইন জুয়ার প্রচার বসিয়ে দেওয়া হয়।",
+              "১৫ থেকে ১৭ ডিসেম্বর: সোনালী ব্যাংক SWIFT মেসেজিং, ইন্টারনেট ব্যাংকিং, RTGS ও BEFTN সহ বেশ কিছু সেবা বন্ধ রাখে এবং একে সতর্কতামূলক পদক্ষেপ বলে। ব্যাংকের বক্তব্য, কোনো হামলা হয়নি। কোর ব্যাংকিং ও এটিএম চালু ছিল।",
+              "১৯ ডিসেম্বর: বিডিবিএলের কিছু গ্রাহক হিসাব থেকে টাকা চলে যাওয়ার কথা জানান। একজন গ্রাহক জানান, কোনো OTP ছাড়াই তাঁর হিসাব থেকে ১০ লাখ টাকা সরানো হয়েছে, ব্যাংক বিষয়টি তদন্ত করছে। ব্যাংকের ব্যবস্থাপনা পরিচালক বলেছেন, অভ্যন্তরীণ নিরাপত্তা ব্যবস্থার কারণে টাকা ব্যাংকের বাইরে যেতে পারেনি।",
+              "২০ ও ২১ ডিসেম্বর: অগ্রণী, রূপালী, ব্র্যাক, সিটি, ইউসিবি, ইস্টার্ন, ডাচ-বাংলা, ব্যাংক এশিয়াসহ অনেক ব্যাংক ডিজিটাল সেবা বন্ধ বা সীমিত করে। গণনা ও সময়ভেদে প্রতিবেদনে এই সংখ্যা ১৭ থেকে ২৫টি ব্যাংক, আর বিকাশের নামও এসেছে।"
+            ]
+          },
+          {
+            "t": "h",
+            "v": "সরকারি অবস্থান কী"
+          },
+          {
+            "t": "p",
+            "v": "বাংলাদেশ ব্যাংকের মুখপাত্র বলেছেন, কোনো ব্যাংক বড় ধরনের সাইবার হামলা বা আর্থিক ক্ষতির কথা জানায়নি, আর গ্রাহকের আমানত হারানোর কোনো অভিযোগও কেন্দ্রীয় ব্যাংকে আসেনি। তিনি সেবা বন্ধ রাখাকে সতর্কতামূলক বলেছেন এবং ব্যাংকগুলোকে নিরাপত্তা ঝুঁকি পুরোপুরি কাটার আগে সেবা চালু না করতে বলেছেন, কারণ দ্রুত স্বাভাবিক অবস্থায় ফেরার চেয়ে আমানত ও ব্যক্তিগত তথ্য সুরক্ষা বেশি জরুরি। অন্যদিকে প্রথম আলো জানিয়েছে, দুটি ব্যাংকের একশোর বেশি গ্রাহক টাকা হারিয়েছেন। এই বিবরণগুলো পুরোপুরি মেলে না, আর মোট ক্ষতির কোনো হিসাব প্রকাশিত হয়নি।"
+          },
+          {
+            "t": "p",
+            "v": "ব্যাংকের টাকা চুরি আর সরকারি সার্ভারে হামলা যে একই ঘটনার অংশ, তাও প্রমাণিত নয়। কারা এর পেছনে, তা তদন্তকারীরা প্রকাশ্যে জানাননি।"
+          },
+          {
+            "t": "h",
+            "v": "এ ধরনের হামলা সাধারণত কীভাবে হয়"
+          },
+          {
+            "t": "p",
+            "v": "প্রতিটি ব্যাংকের ঘটনার বিস্তারিত প্রকাশিত নয়। তবে CIRT-এর সতর্কতা এবং প্রচলিত ব্যাংকিং জালিয়াতির ধরন থেকে কয়েকটি বারবার দেখা পদ্ধতি পাওয়া যায়:"
+          },
+          {
+            "t": "ul",
+            "v": [
+              "ওয়েবসাইট ও অ্যাডমিন প্যানেলে দুর্বল, বারবার ব্যবহৃত বা চুরি হওয়া পাসওয়ার্ড।",
+              "জানা দুর্বলতা, যেগুলোর প্যাচ কখনো বসানো হয়নি, বিশেষ করে ইন্টারনেটমুখী পুরোনো সিস্টেমে।",
+              "ওয়েব শেল ও লুকানো অ্যাকাউন্ট, যা দিয়ে হ্যাকার ভেতরে থেকে এক সার্ভার থেকে আরেক সার্ভারে ঢোকে।",
+              "ফিশিং ও প্রতারণা, যেখানে গ্রাহককে ধোঁকা দিয়ে OTP বা PIN নিয়ে নেওয়া হয়।",
+              "সিম সোয়াপ জালিয়াতি, যেখানে অপরাধী আপনার ফোন নম্বর দখল করে OTP পেয়ে যায়।",
+              "লিংক, এসএমএস বা হোয়াটসঅ্যাপে পাঠানো ভুয়া বা বদলানো ব্যাংকিং অ্যাপ।",
+              "ব্যাংক ও পেমেন্ট সিস্টেমের সঙ্গে যুক্ত থার্ড-পার্টি সফটওয়্যার ও API-এর দুর্বল জায়গা।"
+            ]
+          },
+          {
+            "t": "h",
+            "v": "এখানে AI-এর ভূমিকা"
+          },
+          {
+            "t": "p",
+            "v": "এখন দুই পক্ষের কাছেই AI গুরুত্বপূর্ণ। আক্রমণকারীর দিকে, বাংলাদেশ কম্পিউটার কাউন্সিলের ডেটা সেন্টারের একজন পরিচালক নাকি দ্য ফিন্যান্সিয়াল এক্সপ্রেসকে বলেছেন যে সরকারি সিস্টেমে হামলায় AI এজেন্ট ব্যবহার হয়েছে, যা দ্য ডেইলি স্টার প্রতিবেদনে উল্লেখ করেছে। ৫ ডিসেম্বর FBI-ও স্বয়ংক্রিয় হামলার দিকে বড় পরিবর্তনের সতর্কতা দিয়েছে। এখানে ঠিক কোন পদ্ধতি ব্যবহার হয়েছে তা যা-ই হোক, AI অপরাধীদের জন্য কয়েকটি কাজ সস্তা ও দ্রুত করে দিচ্ছে:"
+          },
+          {
+            "t": "ul",
+            "v": [
+              "বিশ্বাসযোগ্য বাংলা ও ইংরেজি ফিশিং মেসেজ বিপুল সংখ্যায় লেখা।",
+              "কণ্ঠস্বর নকল করে ফোনে ব্যাংক কর্মকর্তা বা পরিবারের সদস্য সেজে কথা বলা।",
+              "দুর্বল সিস্টেম খুঁজে বের করা এবং চুরি হওয়া পাসওয়ার্ড স্বয়ংক্রিয়ভাবে চেষ্টা করা।",
+              "ভুয়া কাগজপত্র, ভুয়া প্রোফাইল ছবি ও ভুয়া কাস্টমার কেয়ার পেজ তৈরি।"
+            ]
+          },
+          {
+            "t": "p",
+            "v": "প্রতিরক্ষার দিকে, AI ব্যাংককে এমন জিনিস ধরতে সাহায্য করে যা মানুষের চোখ এড়িয়ে যায়:"
+          },
+          {
+            "t": "ul",
+            "v": [
+              "ফ্রড ডিটেকশন: নতুন ডিভাইস, অস্বাভাবিক সময় বা স্বাভাবিকের চেয়ে অনেক বেশি অঙ্কের ট্রান্সফার চিহ্নিত করা।",
+              "বিপুল পরিমাণ লগ বিশ্লেষণ করে অনুপ্রবেশকারীর হালকা চিহ্ন খুঁজে পাওয়া।",
+              "কোন সফটওয়্যার প্যাচ আগে বসাতে হবে তা অগ্রাধিকার দেওয়া।",
+              "ফিশিং পেজ ও ভুয়া অ্যাপ দ্রুত শনাক্ত করা।"
+            ]
+          },
+          {
+            "t": "p",
+            "v": "তবে AI নিজে কোনো ঢাল নয়। ৩৪টি ব্যাংকের ওপর বাংলাদেশ ইনস্টিটিউট অব ব্যাংক ম্যানেজমেন্টের একটি জরিপে (দ্য ডেইলি স্টারের প্রতিবেদন অনুযায়ী) দেখা গেছে, ব্যাংকিং অ্যাপের জন্য নিয়মিত ইনসিডেন্ট রেসপন্স প্ল্যান পরীক্ষা করে মাত্র ৩১%, রিয়েল টাইমে API ট্রাফিক মনিটর করে ৪৪%, আর থার্ড-পার্টি API ঝুঁকি নিরন্তর নজরে রাখে ৩৪%। প্যাচ, শক্তিশালী অথেনটিকেশন ও মনিটরিংয়ের মতো মৌলিক বিষয়ই বেশিরভাগ ফলাফল ঠিক করে দেয়, আর এগুলো ঠিক থাকলেই কেবল স্মার্ট টুল কাজে লাগে।"
+          },
+          {
+            "t": "h",
+            "v": "ব্যাংক ও আইটি টিমের করণীয়"
+          },
+          {
+            "t": "ul",
+            "v": [
+              "ইন্টারনেটমুখী সিস্টেম প্যাচ করা এবং পুরোনো লিগ্যাসি সফটওয়্যার সরিয়ে ফেলা।",
+              "সব অ্যাডমিন প্যানেলে মাল্টি-ফ্যাক্টর অথেনটিকেশন চালু করা এবং ডিফল্ট বা শেয়ার্ড অ্যাকাউন্ট বাদ দেওয়া।",
+              "নেটওয়ার্ক সেগমেন্ট করা, যাতে একটি সার্ভার ভাঙলে কোর ব্যাংকিংয়ে পৌঁছানো না যায়।",
+              "লগইন, লেনদেন ও API ট্রাফিক রিয়েল টাইমে মনিটর করা, এবং এমন অ্যালার্ট রাখা যা কেউ সত্যিই পড়ে।",
+              "পেমেন্ট সিস্টেমের সঙ্গে যুক্ত থার্ড-পার্টি সফটওয়্যার ও ভেন্ডর পর্যালোচনা করা।",
+              "ইনসিডেন্ট রেসপন্স প্ল্যান ঘটনার আগেই অনুশীলন করা, ঘটনার মধ্যে নয়।",
+              "অফলাইন ও পরীক্ষিত ব্যাকআপ রাখা।"
+            ]
+          },
+          {
+            "t": "h",
+            "v": "গ্রাহক কীভাবে সতর্ক থাকবেন"
+          },
+          {
+            "t": "ul",
+            "v": [
+              "আপনার OTP, PIN বা পাসওয়ার্ড কাউকে বলবেন না, ব্যাংকের লোক পরিচয় দিলেও না। প্রকৃত ব্যাংক কর্মকর্তা OTP চান না।",
+              "প্রতিটি অ্যাকাউন্টে আলাদা শক্ত পাসওয়ার্ড দিন এবং টু-ফ্যাক্টর অথেনটিকেশন চালু করুন, সম্ভব হলে অথেনটিকেটর অ্যাপ বা পাসকি দিয়ে।",
+              "ব্যাংকের ওয়েবসাইট বা কার্ডের পেছনে থাকা অফিসিয়াল হটলাইনে ফোন করুন। মেসেজে আসা নম্বরে নয়।",
+              "ব্যাংকিং অ্যাপ শুধু Google Play বা App Store থেকে নামান, লিংক, এসএমএস বা হোয়াটসঅ্যাপের ফাইল থেকে নয়।",
+              "অপ্রত্যাশিত মেসেজের লিংকে ক্লিক করবেন না, ব্যাংকের মতো দেখালেও না।",
+              "কারণ ছাড়াই ফোনের নেটওয়ার্ক হঠাৎ চলে গেলে সঙ্গে সঙ্গে মোবাইল অপারেটরকে ফোন করুন। এটি সিম সোয়াপের লক্ষণ হতে পারে।",
+              "অ্যাপে ট্রানজ্যাকশন লিমিট ও অ্যালার্ট চালু রাখুন এবং নিয়মিত স্টেটমেন্ট দেখুন।",
+              "ফোনে স্ক্রিন লক রাখুন, আপডেট দিন, শেয়ার্ড কম্পিউটারে লগআউট করুন।",
+              "ফোন কলেও সতর্ক থাকুন। AI কণ্ঠ নকল করতে পারে, তাই জরুরি টাকার অনুরোধ আরেকটি মাধ্যমে যাচাই করুন।"
+            ]
+          },
+          {
+            "t": "h",
+            "v": "টাকা চলে গেছে মনে হলে"
+          },
+          {
+            "t": "ul",
+            "v": [
+              "সঙ্গে সঙ্গে ব্যাংকের হটলাইনে ফোন করে কার্ড, ওয়ালেট বা অ্যাকাউন্ট ব্লক করতে বলুন।",
+              "লিখিতভাবেও জানান এবং ট্রানজ্যাকশন আইডি, সময় ও অঙ্ক সংরক্ষণ করুন।",
+              "আরেকটি নিরাপদ ডিভাইস থেকে ব্যাংকিং, ইমেইল ও ফোনের পাসওয়ার্ড বদলান।",
+              "সিম সোয়াপের সন্দেহ হলে মোবাইল অপারেটরের সঙ্গে যোগাযোগ করুন।",
+              "পুলিশের সাইবার ইউনিটে অভিযোগ করুন এবং প্রমাণ হিসেবে স্ক্রিনশট রেখে দিন।"
+            ]
+          },
+          {
+            "t": "h",
+            "v": "সেবা বন্ধ থাকাকালীন কী করবেন"
+          },
+          {
+            "t": "p",
+            "v": "অনেক অ্যাপ ও অনলাইন ট্রান্সফার পরবর্তী নির্দেশ না আসা পর্যন্ত বন্ধ, তবে এটিএম ও শাখা মোটামুটি চালু আছে। জরুরি দরকারে শাখা বা এটিএম ব্যবহার করুন। 'সেবা চালু হয়েছে, লিংকে ঢুকে লগইন করুন' ধরনের কোনো মেসেজ বিশ্বাস করবেন না। ব্যাংকের অফিসিয়াল পেজ দেখে নিন। প্রতারকরা এই বিভ্রান্তির সুযোগ নেবে।"
+          },
+          {
+            "t": "h",
+            "v": "মূল কথা"
+          },
+          {
+            "t": "p",
+            "v": "ব্যাংকগুলো সত্যিই আক্রান্ত হচ্ছে নাকি সতর্কতা নিচ্ছে, যা-ই হোক, আমাদের সবার শিক্ষা একই: আক্রমণকারী সবচেয়ে দুর্বল জায়গাটি খোঁজে, আর সেটি অনেক সময় একটি পুরোনো সার্ভার, বারবার ব্যবহৃত পাসওয়ার্ড বা চাপে থাকা একজন মানুষ। নিজের মৌলিক নিরাপত্তা ঠিক রাখুন, শান্ত থাকুন, আর কিছু করার আগে যাচাই করুন।"
+          },
+          {
+            "t": "p",
+            "v": "আপনার ছোট অফিস বা ব্যবসার নেটওয়ার্ক, পাসওয়ার্ড ও অ্যাকাউন্টের মৌলিক নিরাপত্তা যাচাই করাতে চাইলে Contact পেজ থেকে আমার সঙ্গে যোগাযোগ করতে পারেন।"
+          },
+          {
+            "t": "h",
+            "v": "তথ্যসূত্র"
+          },
+          {
+            "t": "ul",
+            "v": [
+              "The Daily Star, Cyberattacks on banks and government servers: what's happened so far, what's next (২১ ডিসেম্বর ২০২৬)",
+              "The Daily Star, Customers lose digital access as 25 banks curb services (২১ ডিসেম্বর ২০২৬)",
+              "Prothom Alo, Cyberattacks on two banks: customers lose money (২১ ডিসেম্বর ২০২৬)",
+              "The Daily Ittefaq (BSS), No bank reports major cyber attack: BB (২১ ডিসেম্বর ২০২৬)"
+            ]
+          }
+        ]
+      }
+    },
+    {
       slug: "top-10-ai-tools-2026",
       cover: "assets/blog/top-10-ai-tools-2026.svg",
       coverAlt: "Top 10 AI tools in 2026: ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Canva, Cursor, Midjourney, ElevenLabs and CapCut",
