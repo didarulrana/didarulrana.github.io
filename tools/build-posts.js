@@ -158,14 +158,13 @@ for (const p of S.posts) {
 // ---- sitemap ----
 const today = new Date().toISOString().slice(0, 10);
 const staticPages = ["", "about.html", "experience.html", "packages.html", "certifications.html", "research.html", "resume.html", "blog.html", "contact.html"];
-let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`;
+let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 for (const f of staticPages) xml += `  <url><loc>${ORIGIN}/${f}</loc><lastmod>${today}</lastmod></url>\n`;
 for (const p of S.posts) {
   for (const l of ["en", "bn"]) {
     if (l === "bn" && !p.bn) continue;
-    xml += `  <url><loc>${ORIGIN}/${fileOf(p, l)}</loc><lastmod>${p.date}</lastmod>\n`;
-    for (const x of ["en", "bn"]) if (x === "en" || p.bn) xml += `    <xhtml:link rel="alternate" hreflang="${x}" href="${ORIGIN}/${fileOf(p, x)}"/>\n`;
-    xml += `  </url>\n`;
+    // hreflang alternates are declared in each page's <head>, so the sitemap stays plain.
+    xml += `  <url><loc>${ORIGIN}/${fileOf(p, l)}</loc><lastmod>${p.date}</lastmod></url>\n`;
   }
 }
 xml += `</urlset>\n`;
