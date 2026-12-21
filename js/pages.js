@@ -50,6 +50,16 @@
       ${chips(p.tags)}
     </a>`;
   };
+  const toolCard = (t) => `
+    <article class="card reveal">
+      <div class="post-meta">Free tool</div>
+      <h3>${esc(t.name)}</h3>
+      <p class="muted" style="margin:0 0 10px">${esc(t.tagline)}</p>
+      <p style="margin:0 0 12px">${esc(t.description)}</p>
+      ${chips(t.features)}
+      <div class="btn-row" style="margin-top:16px"><a class="btn btn-primary" href="${esc(t.url)}">Open ${esc(t.name)} →</a></div>
+      ${t.note ? `<p class="muted" style="font-size:.85rem;margin:12px 0 0">${esc(t.note)}</p>` : ""}
+    </article>`;
   const pkgCard = (k) => `
     <article class="card pkg reveal">
       <div class="pkg-icon">${k.icon}</div>
@@ -197,6 +207,11 @@
       <div class="grid g3">${S.posts.slice(0, 3).map(postCard).join("")}</div>
     </div></section>
 
+    ${(S.tools || []).length ? `<section class="section"><div class="container">
+      <div class="section-head"><div><span class="eyebrow">Free tools</span><h2>Tools I've built</h2></div><a href="tools.html">All tools →</a></div>
+      <div class="grid g2">${S.tools.map(toolCard).join("")}</div>
+    </div></section>` : ""}
+
     <section class="section"><div class="container" style="text-align:center">
       <h2>Let's work together</h2>
       <p class="lead" style="margin-inline:auto">Looking for an IT engineer who keeps networks stable? Send me a message.</p>
@@ -286,6 +301,16 @@
         <div class="btn-row"><button class="btn btn-primary" type="submit">Send request by email</button><button class="btn btn-ghost" type="button" id="dlgClose">Cancel</button></div>
       </form>
     </dialog>`;
+
+  /* ---------- TOOLS ---------- */
+  R.tools = () => `
+    ${head("Tools", "Free tools I've built", "Small, free web tools made to save people time. No sign-up and nothing to install.")}
+    <section class="section"><div class="container grid g2">${(S.tools || []).map(toolCard).join("")}</div></section>
+    <section class="section alt"><div class="container" style="text-align:center">
+      <h2>Have an idea for a tool?</h2>
+      <p class="lead" style="margin:0 auto 18px">Tell me what would save you time, and I will see if I can build it.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="contact.html">Get in touch</a></div>
+    </div></section>`;
 
   /* ---------- BLOG ---------- */
   R.blog = () => {

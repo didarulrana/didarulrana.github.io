@@ -369,6 +369,19 @@ window.SITE = {
   /* ---------------- BLOG / POSTS ----------------
      EDIT ME: starter posts. Add new ones at the top.
      Block types: { t: "p", v: "text" }, { t: "h", v: "heading" }, { t: "ul", v: ["a","b"] } */
+  tools: [
+    {
+      id: "nub-cover-studio",
+      name: "NUB Cover Studio",
+      url: "cover/",
+      tagline: "Free cover page maker for Northern University Bangladesh students.",
+      description: "Pick a design, choose your department and teacher from the list, and download a ready cover page as a PDF. Works in the browser, on phone or computer, with nothing to install.",
+      features: ["8 cover designs", "Department-wise teacher list", "One-tap PDF download", "Bangla and English text", "Light and dark mode"],
+      tags: ["Education", "Free"],
+      note: "Unofficial student tool, not affiliated with Northern University Bangladesh."
+    }
+  ],
+
   posts: [
     {
       slug: "top-10-ai-tools-2026",

@@ -157,7 +157,7 @@ for (const p of S.posts) {
 
 // ---- sitemap ----
 const today = new Date().toISOString().slice(0, 10);
-const staticPages = ["", "about.html", "experience.html", "packages.html", "certifications.html", "research.html", "resume.html", "blog.html", "contact.html"];
+const staticPages = ["", "about.html", "experience.html", "packages.html", "certifications.html", "research.html", "resume.html", "tools.html", "cover/", "blog.html", "contact.html"];
 let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 for (const f of staticPages) xml += `  <url><loc>${ORIGIN}/${f}</loc><lastmod>${today}</lastmod></url>\n`;
 for (const p of S.posts) {

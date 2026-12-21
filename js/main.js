@@ -18,6 +18,7 @@
     ["certifications.html", "Certifications", "certifications"],
     ["research.html", "Research", "research"],
     ["packages.html", "Packages", "packages"],
+    ["tools.html", "Tools", "tools"],
     ["blog.html", "Blog", "blog"],
     ["contact.html", "Contact", "contact"]
   ];
@@ -79,7 +80,7 @@
     el.className = "site-footer";
     el.innerHTML = `
       <div class="container foot">
-        <div>© ${new Date().getFullYear()} ${esc(S.name)} · ${esc(S.location)}</div>
+        <div>© ${new Date().getFullYear()} ${esc(S.name)} · ${esc(S.location)} · <a href="tools.html">Free tools</a></div>
         <div class="socials" aria-label="Social links">
           <a href="${esc(S.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">${ICON.linkedin}</a>
           <a href="${esc(S.facebook)}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">${ICON.facebook}</a>
