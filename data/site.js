@@ -371,6 +371,218 @@ window.SITE = {
      Block types: { t: "p", v: "text" }, { t: "h", v: "heading" }, { t: "ul", v: ["a","b"] } */
   posts: [
     {
+      slug: "top-10-ai-tools-2026",
+      cover: "assets/blog/top-10-ai-tools-2026.svg",
+      coverAlt: "Top 10 AI tools in 2026: ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Canva, Cursor, Midjourney, ElevenLabs and CapCut",
+      title: "Top 10 AI tools in 2026 and what each one is good for",
+      date: "2026-12-21",
+      tags: ["AI", "Productivity"],
+      excerpt: "Ten AI tools that keep showing up in late 2026 usage data and reviews: what each one does, who it suits, and how to choose without wasting time.",
+      bn: {
+        title: "২০২৬ সালের সেরা ১০টি AI টুল: কোনটি দিয়ে কী কাজ হয়",
+        excerpt: "২০২৬ সালের শেষ দিকের ব্যবহারের তথ্য ও রিভিউতে বারবার উঠে আসা দশটি AI টুল: কোনটি কী করে, কার জন্য উপযোগী, আর সময় নষ্ট না করে কীভাবে বেছে নেবেন।",
+        coverAlt: "২০২৬ সালের সেরা ১০টি AI টুল: ChatGPT, Gemini, Claude, Perplexity, Microsoft Copilot, Canva, Cursor, Midjourney, ElevenLabs ও CapCut",
+        body: [
+          { t: "p", v: "প্রায় প্রতি সপ্তাহেই নতুন AI টুল আসছে, কিন্তু বেশিরভাগ মানুষ ব্যবহার করেন তুলনামূলক অল্প কয়েকটি। ২০২৬ সালের শেষ দিকের ব্যবহারের তথ্য ও রিভিউতে বারবার যে দশটি টুল উঠে আসছে, এই পোস্টে সেগুলো নিয়ে লিখেছি: কোনটি কী করে আর কার জন্য উপযোগী। তালিকায় সাধারণ অ্যাসিস্ট্যান্টের পাশাপাশি রিসার্চ, ডিজাইন, কোডিং, ছবি, ভয়েস ও ভিডিওর টুলও আছে, যাতে প্রচারের পেছনে না ছুটে কাজ অনুযায়ী টুল বেছে নিতে পারেন।" },
+          { t: "p", v: "কীভাবে বেছেছি: কোন AI সাইটে সবচেয়ে বেশি ভিজিট হয় তা দেখেছি (Exploding Topics, ২০২৬ সালের অক্টোবরের Semrush অনুমান), আর প্রতিটি কাজের জন্য রিভিউয়াররা কী সুপারিশ করছেন তা দেখেছি (Digital Trends, অক্টোবর ২০২৬)। র‍্যাংকিং দ্রুত বদলায়, তাই এটিকে চূড়ান্ত রায় নয়, একটি স্ন্যাপশট হিসেবে নিন।" },
+          { t: "h", v: "এক নজরে পছন্দ" },
+          { t: "ul", v: [
+            "প্রায় সব কাজের দৈনন্দিন অ্যাসিস্ট্যান্ট: ChatGPT, Gemini বা Claude",
+            "উৎস দেখে যাচাই করা যায় এমন রিসার্চ: Perplexity",
+            "Microsoft Office-এর ভেতরে কাজ: Microsoft 365 Copilot",
+            "ডিজাইন ও সোশ্যাল মিডিয়া পোস্ট: Canva",
+            "কোড লেখা ও ঠিক করা: Cursor বা GitHub Copilot",
+            "স্টাইলের ওপর ভালো নিয়ন্ত্রণসহ ছবি: Midjourney",
+            "বাস্তবসম্মত AI ভয়েস: ElevenLabs",
+            "AI ফিচারসহ দ্রুত ভিডিও এডিটিং: CapCut"
+          ] },
+          { t: "h", v: "১. ChatGPT (OpenAI)" },
+          { t: "p", v: "ব্যবহারের হিসাবে এটি অনেক ব্যবধানে এগিয়ে। ২০২৬ সালের অক্টোবরে অনুমানিক ৪.৯৯ বিলিয়ন ভিজিট ছিল, যা পরের টুলের চেয়ে অনেক বেশি। এটি একটি সাধারণ চ্যাটবট, যা লেখা তৈরি ও নতুন করে লেখে, প্রশ্নের উত্তর দেয়, ডকুমেন্ট বিশ্লেষণ করে, ওয়েব সার্চ করে, আর কথোপকথনের মাধ্যমে ছবি তৈরি ও এডিট করে।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: দৈনন্দিন কাজ, খসড়া লেখা, ডকুমেন্টের সারাংশ আর আইডিয়া ভাবা।",
+            "জেনে রাখুন: এটি সাধারণ কাজের টুল, তাই কোডিং বা ডিজাইনের মতো নির্দিষ্ট কাজে বিশেষায়িত টুল প্রায়ই আরও ভালো ফল দেয়।"
+          ] },
+          { t: "h", v: "২. Google Gemini" },
+          { t: "p", v: "Google-এর AI অ্যাসিস্ট্যান্ট, ২০২৬ সালের অক্টোবরে অনুমানিক ১.১৮ বিলিয়ন ভিজিট নিয়ে ব্যবহারে দ্বিতীয়। এটি লেখা, অডিও, ছবি ও ডকুমেন্ট সামলায়, আর যারা ইতিমধ্যে Google-এর সার্ভিস ব্যবহার করেন তাদের জন্য বিশেষভাবে সুবিধাজনক। এর ছবি তৈরির ফিচারও রিভিউতে ভালো মূল্যায়ন পেয়েছে।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: যাদের Google অ্যাকাউন্ট ও Google অ্যাপ প্রতিদিনের কাজের অংশ।",
+            "জেনে রাখুন: Exploding Topics অনুযায়ী Gemini অ্যাপের মাসিক সক্রিয় ব্যবহারকারী ১ বিলিয়নেরও বেশি।"
+          ] },
+          { t: "h", v: "৩. Claude (Anthropic)" },
+          { t: "p", v: "ব্যবহারে তৃতীয়, অক্টোবর ২০২৬-এ অনুমানিক ১.১৫ বিলিয়ন ভিজিট। Digital Trends একে ChatGPT-র সেরা বিকল্প বলেছে, বিশেষ করে লম্বা লেখা আর দীর্ঘ আলাপের কাজে। ব্রেনস্টর্মিং, ডকুমেন্ট ও ছবি নিয়ে কাজেও এটি ব্যবহৃত হয়।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: লম্বা ডকুমেন্ট পড়া, যত্ন নিয়ে লেখা আর ধাপে ধাপে আলোচনা।",
+            "জেনে রাখুন: জটিল সফটওয়্যার তৈরির কাজের জন্য Anthropic-এর আলাদা টুল Claude Code আছে।"
+          ] },
+          { t: "h", v: "৪. Perplexity" },
+          { t: "p", v: "এটি একটি AI উত্তর-ইঞ্জিন, যা ওয়েব সার্চ করে উত্তর দেয় আর কোন সূত্র থেকে নিয়েছে তা দেখায়। ২০২৬ সালের অক্টোবরে অনুমানিক ৯.৭৯ কোটি ভিজিট ছিল। Digital Trends ওয়েব রিসার্চের জন্য একে সেরা বলেছে, কারণ সূত্রগুলো সামনেই থাকে।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: যে রিসার্চ ও তথ্য খোঁজায় সূত্র যাচাই করতে চান।",
+            "জেনে রাখুন: তবুও সূত্রগুলো নিজে খুলে দেখুন, কারণ AI-র সারাংশে ভুল থাকতে পারে।"
+          ] },
+          { t: "h", v: "৫. Microsoft 365 Copilot" },
+          { t: "p", v: "Microsoft-এর অ্যাসিস্ট্যান্ট, যা Word, Excel, PowerPoint, Outlook ও Teams-এর মতো Microsoft 365 অ্যাপের ভেতরেই কাজ করে। Digital Trends একে তাদের জন্য সেরা বলেছে যারা Microsoft 365-এ কাজ করেন। এটি লেখা তৈরি, আইডিয়া ভাবা, ছবি বানানো ও ওয়েবে খোঁজার কাজও করে।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: যে অফিস ইতিমধ্যে Microsoft 365-এ চলে: ইমেইল খসড়া, ডকুমেন্ট ও মিটিংয়ের সারাংশ।",
+            "জেনে রাখুন: কোম্পানির কোন ডেটা পর্যন্ত এটি পৌঁছাতে পারবে তা প্রতিষ্ঠানের অ্যাডমিন সেটিংয়ের ওপর নির্ভর করে, তাই চালুর আগে IT টিমের অনুমতিগুলো দেখে নেওয়া উচিত।"
+          ] },
+          { t: "h", v: "৬. Canva" },
+          { t: "p", v: "অনলাইন ডিজাইন প্ল্যাটফর্ম, যেখানে AI টুল যুক্ত আছে। ২০২৬ সালের অক্টোবরে অনুমানিক ৮৬.৭ কোটি ভিজিট নিয়ে এটি ব্যবহারে চতুর্থ। Digital Trends দৈনন্দিন ডিজাইনের কাজের জন্য একে সুপারিশ করেছে।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: সোশ্যাল মিডিয়া পোস্ট, পোস্টার, প্রেজেন্টেশন, থাম্বনেইল ও দ্রুত গ্রাফিক্স।",
+            "জেনে রাখুন: ডিজাইনের অভিজ্ঞতা না থাকলেও টেমপ্লেট দিয়ে শুরু করা যায়।"
+          ] },
+          { t: "h", v: "৭. Cursor ও GitHub Copilot" },
+          { t: "p", v: "এগুলো কোডিংয়ের AI টুল, যা এডিটরের ভেতরেই কোড সাজেস্ট করে, কোড ব্যাখ্যা করে আর বাগ ঠিক করতে সাহায্য করে। Digital Trends Cursor-কে সামগ্রিকভাবে সেরা বলেছে, আর GitHub-কেন্দ্রিক কাজে GitHub Copilot-কে সেরা বলেছে। জটিল ডেভেলপমেন্ট কাজের জন্য তারা Claude Code-ও উল্লেখ করেছে।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: ডেভেলপার, আর যারা কোডিং শিখছেন।",
+            "জেনে রাখুন: প্রতিটি লাইন নিজে পড়ে নিন। নেটওয়ার্ক বা IT কর্মীরা PowerShell, Python বা Bash স্ক্রিপ্ট লিখতেও এগুলো ব্যবহার করতে পারেন, তবে প্রোডাকশন ডিভাইসে চালানোর আগে ল্যাবে পরীক্ষা করুন।"
+          ] },
+          { t: "h", v: "৮. Midjourney" },
+          { t: "p", v: "Digital Trends স্টাইলের ওপর নিয়ন্ত্রণের কারণে একে সামগ্রিকভাবে সেরা ইমেজ জেনারেটর বলেছে। Tom's Guide-ও এর ফটোরিয়ালিজম ও শৈল্পিক নিয়ন্ত্রণের প্রশংসা করেছে। ছবির ভেতরে স্পষ্ট লেখা দরকার হলে Ideogram-কে সেরা ধরা হয়, আর কথোপকথনের মাধ্যমে ছবি এডিটের জন্য ChatGPT Images ভালো।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: শিল্পকর্ম, কনসেপ্ট ইমেজ আর শক্তিশালী লুকওয়ালা থাম্বনেইল।",
+            "জেনে রাখুন: ছবি ব্যবসায়িক কাজে ব্যবহারের আগে প্ল্যাটফর্মের লাইসেন্স শর্ত দেখে নিন।"
+          ] },
+          { t: "h", v: "৯. ElevenLabs" },
+          { t: "p", v: "Digital Trends একে সেরা AI ভয়েস জেনারেটর বলেছে। এটি লেখাকে স্বাভাবিক শোনায় এমন কথায় রূপ দেয়, যা ভিডিওর ভয়েসওভার, টিউটোরিয়াল ও বর্ণনার কাজে লাগে।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: ভিডিও ও টিউটোরিয়ালের ভয়েসওভার, আর বর্ণনামূলক কনটেন্ট।",
+            "জেনে রাখুন: শুধু সেই ভয়েসই ব্যবহার করুন যার অনুমতি আপনার আছে।"
+          ] },
+          { t: "h", v: "১০. CapCut" },
+          { t: "p", v: "ByteDance-এর ভিডিও এডিটিং অ্যাপ, যেখানে AI টুল আছে। ২০২৬ সালের অক্টোবরে অনুমানিক ১০.৮ কোটি ভিজিট নিয়ে ব্যবহারে নবম। লেখা থেকে ভিডিও তৈরি করতে চাইলে Digital Trends Runway-কে সামগ্রিকভাবে সেরা ভিডিও জেনারেটর বলেছে, আর বিকল্প হিসেবে Kling AI-র নাম দিয়েছে।" },
+          { t: "ul", v: [
+            "কার জন্য ভালো: ছোট ভিডিও, রিলস ও সোশ্যাল কনটেন্ট।",
+            "জেনে রাখুন: কিছু ফিচার দেশ ও প্ল্যান অনুযায়ী আলাদা হতে পারে।"
+          ] },
+          { t: "h", v: "আরও যেগুলো জেনে রাখা ভালো" },
+          { t: "ul", v: [
+            "DeepSeek: একটি চীনা AI ল্যাবের ওপেন-ওয়েট মডেল ও চ্যাটবট। অক্টোবর ২০২৬-এ ব্যবহারে পঞ্চম।",
+            "Grok: X-এর ভেতরে থাকা AI চ্যাটবট।",
+            "DeepL: AI অনুবাদ ও লেখার টুল, ১০০-এর বেশি ভাষা সমর্থন করে বলে জানানো হয়েছে।",
+            "Character.ai: AI চরিত্রের সাথে কথা বলার প্ল্যাটফর্ম।",
+            "Gemini Notebook (আগের নাম NotebookLM): নিজের ডকুমেন্ট নিয়ে কাজের জন্য, Digital Trends-এর সুপারিশ অনুযায়ী।"
+          ] },
+          { t: "h", v: "কীভাবে বেছে নেবেন" },
+          { t: "ul", v: [
+            "একটি সাধারণ অ্যাসিস্ট্যান্ট দিয়ে শুরু করুন আর সেটি ভালোভাবে শিখুন, তারপর অন্যগুলো যোগ করুন।",
+            "কাজ অনুযায়ী টুল বাছুন: লেখা, রিসার্চ, কোড, ছবি ও ভিডিওর জন্য আলাদা টুল ভালো কাজ করে।",
+            "ফ্রি প্ল্যানে আপনার কাজ চলে কি না দেখুন, কারণ ফিচার ও সীমা প্রায়ই বদলায়।",
+            "একই কাজ দুটি টুলে চালিয়ে ফল তুলনা করুন।"
+          ] },
+          { t: "h", v: "কাজে AI নিরাপদে ব্যবহার করুন" },
+          { t: "ul", v: [
+            "পাসওয়ার্ড, API কী বা গ্রাহকের তথ্য কখনো পেস্ট করবেন না।",
+            "IT ও নেটওয়ার্ক কর্মীরা রাউটারের কনফিগারেশন পেস্ট করার আগে পাবলিক IP, ক্রেডেনশিয়াল ও ভেতরের অ্যাড্রেস মুছে নিন।",
+            "তথ্য যাচাই করুন, আর কমান্ড বা স্ক্রিপ্ট প্রোডাকশন ডিভাইসে চালানোর আগে ল্যাবে পরীক্ষা করুন।",
+            "আপনার প্রতিষ্ঠানের AI নীতি মেনে চলুন।",
+            "গ্রাহকের কাছে যাওয়া যেকোনো কিছুতে মানুষের পর্যালোচনা রাখুন।"
+          ] },
+          { t: "p", v: "কোন টুল আপনার জন্য ঠিক তা আপনার কাজের ওপর নির্ভর করে, আর র‍্যাংকিং বদলাবে। তথ্য ডিসেম্বর ২০২৬-এ যাচাই করা। অফিসের IT সেটআপ বা এসব টুল নিরাপদে চালু করার ক্ষেত্রে সাহায্য লাগলে আমার প্যাকেজ পেজ দেখুন, বা যোগাযোগ পেজ থেকে মেসেজ করুন।" }
+        ]
+      },
+      body: [
+        { t: "p", v: "New AI tools launch almost every week, but only a small group are used by most people. This post covers ten that keep showing up in late 2026 usage data and reviews, what each one does, and who it suits. The list mixes general assistants with tools for research, design, coding, images, voice and video, so you can pick by task instead of by hype." },
+        { t: "p", v: "How I picked them: I looked at which AI sites get the most visits (Exploding Topics, using Semrush estimates for October 2026) and at what reviewers recommend for each job (Digital Trends, October 2026). Rankings move quickly, so treat this as a snapshot, not a final verdict." },
+        { t: "h", v: "Quick picks" },
+        { t: "ul", v: [
+          "Everyday assistant for almost anything: ChatGPT, Gemini or Claude",
+          "Research with sources you can check: Perplexity",
+          "Working inside Microsoft Office: Microsoft 365 Copilot",
+          "Design and social media posts: Canva",
+          "Writing and fixing code: Cursor or GitHub Copilot",
+          "Images with strong style control: Midjourney",
+          "Realistic AI voices: ElevenLabs",
+          "Quick video editing with AI features: CapCut"
+        ] },
+        { t: "h", v: "1. ChatGPT (OpenAI)" },
+        { t: "p", v: "By usage it is far ahead. In October 2026 it had an estimated 4.99 billion visits, well above the next tool. It is a general chatbot that writes and rewrites text, answers questions, analyses documents, searches the web, and creates and edits images through conversation." },
+        { t: "ul", v: [
+          "Best for: everyday tasks, drafting, summarising documents and brainstorming.",
+          "Worth knowing: it is a general tool, so for specific jobs such as coding or design, a specialised tool often does better."
+        ] },
+        { t: "h", v: "2. Google Gemini" },
+        { t: "p", v: "Google's AI assistant, second by usage with an estimated 1.18 billion visits in October 2026. It handles text, audio, images and documents, and it is especially convenient for people who already use Google's services. Its image generation is also well reviewed." },
+        { t: "ul", v: [
+          "Best for: people whose Google account and Google apps are part of their daily work.",
+          "Worth knowing: according to Exploding Topics, the Gemini app has more than 1 billion monthly active users."
+        ] },
+        { t: "h", v: "3. Claude (Anthropic)" },
+        { t: "p", v: "Third by usage, with an estimated 1.15 billion visits in October 2026. Digital Trends names it the best alternative to ChatGPT, particularly for long material and sustained back-and-forth. It is also used for brainstorming and for working with documents and images." },
+        { t: "ul", v: [
+          "Best for: reading long documents, careful writing and step-by-step discussions.",
+          "Worth knowing: for complex software work, Anthropic also offers a separate tool called Claude Code."
+        ] },
+        { t: "h", v: "4. Perplexity" },
+        { t: "p", v: "An AI answer engine that searches the web and shows the sources behind its answers. It had an estimated 97.9 million visits in October 2026. Digital Trends rates it best for web research because the sources stay visible." },
+        { t: "ul", v: [
+          "Best for: research and fact-finding where you want to check the sources.",
+          "Worth knowing: still open the sources yourself, because an AI summary can be wrong."
+        ] },
+        { t: "h", v: "5. Microsoft 365 Copilot" },
+        { t: "p", v: "Microsoft's assistant, which works inside Microsoft 365 apps such as Word, Excel, PowerPoint, Outlook and Teams. Digital Trends recommends it for people who work in Microsoft 365. It also generates text, brainstorms, creates images and searches the web." },
+        { t: "ul", v: [
+          "Best for: offices that already run on Microsoft 365: email drafts, documents and meeting summaries.",
+          "Worth knowing: how much company data it can reach depends on the organisation's admin settings, so IT teams should review permissions before switching it on."
+        ] },
+        { t: "h", v: "6. Canva" },
+        { t: "p", v: "An online design platform with built-in AI tools. It was fourth by usage, with an estimated 867 million visits in October 2026. Digital Trends recommends it for everyday design work." },
+        { t: "ul", v: [
+          "Best for: social media posts, posters, presentations, thumbnails and quick graphics.",
+          "Worth knowing: you can start from templates even without design experience."
+        ] },
+        { t: "h", v: "7. Cursor and GitHub Copilot" },
+        { t: "p", v: "These are AI coding tools that suggest code inside your editor, explain it and help fix bugs. Digital Trends rates Cursor the best overall AI coding tool and GitHub Copilot the best for GitHub-centred workflows. For complex development work it also points to Claude Code." },
+        { t: "ul", v: [
+          "Best for: developers, and anyone learning to code.",
+          "Worth knowing: read every line yourself. Network and IT staff can also use them to write PowerShell, Python or Bash scripts, but test them in a lab before running them on production devices."
+        ] },
+        { t: "h", v: "8. Midjourney" },
+        { t: "p", v: "Digital Trends names it the best overall image generator for its control over style, and Tom's Guide praises its photorealism and fine artistic control. If you need readable text inside an image, Ideogram is rated best for that, and ChatGPT Images is good for editing pictures through conversation." },
+        { t: "ul", v: [
+          "Best for: artwork, concept images and thumbnails with a strong look.",
+          "Worth knowing: check the platform's licence terms before using images commercially."
+        ] },
+        { t: "h", v: "9. ElevenLabs" },
+        { t: "p", v: "Digital Trends calls it the best AI voice generator. It turns text into natural-sounding speech, which is useful for video voiceovers, tutorials and narration." },
+        { t: "ul", v: [
+          "Best for: voiceovers for videos and tutorials, and narrated content.",
+          "Worth knowing: only use voices you have permission to use."
+        ] },
+        { t: "h", v: "10. CapCut" },
+        { t: "p", v: "A video editing app from ByteDance with AI tools built in. It was ninth by usage, with an estimated 108 million visits in October 2026. If you want to generate video from text instead, Digital Trends rates Runway the best overall video generator, with Kling AI as an alternative." },
+        { t: "ul", v: [
+          "Best for: short videos, reels and social content.",
+          "Worth knowing: some features differ by country and plan."
+        ] },
+        { t: "h", v: "Also worth knowing" },
+        { t: "ul", v: [
+          "DeepSeek: open-weight models and a chatbot from a Chinese AI lab, fifth by usage in October 2026.",
+          "Grok: the AI chatbot built into X.",
+          "DeepL: AI translation and writing, reported to support more than 100 languages.",
+          "Character.ai: a platform for chatting with AI characters.",
+          "Gemini Notebook (formerly NotebookLM): for working with your own documents, as recommended by Digital Trends."
+        ] },
+        { t: "h", v: "How to choose" },
+        { t: "ul", v: [
+          "Start with one general assistant and learn it well before adding others.",
+          "Match the tool to the task: writing, research, code, images and video each have better specialists.",
+          "Check whether the free plan is enough, because features and limits change often.",
+          "Run the same task in two tools and compare the results."
+        ] },
+        { t: "h", v: "Use AI safely at work" },
+        { t: "ul", v: [
+          "Never paste passwords, API keys or customer data.",
+          "IT and network staff: remove public IPs, credentials and internal addresses from router configs before pasting them.",
+          "Verify facts, and test commands or scripts in a lab before running them on production devices.",
+          "Follow your organisation's AI policy.",
+          "Keep a human review step for anything that goes to a customer."
+        ] },
+        { t: "p", v: "Which tool is right depends on your work, and the rankings will change. Information checked in December 2026. If you need help with your office IT setup, or with rolling these tools out securely, see my packages page or send me a message from the contact page." }
+      ]
+    },
+    {
       slug: "mikrotik-dual-isp-failover-load-balancing",
       cover: "assets/blog/mikrotik-dual-isp-failover.svg",
       coverAlt: "Diagram of a MikroTik router connected to two ISPs, with the primary line active and the second line on standby, feeding an office LAN",
