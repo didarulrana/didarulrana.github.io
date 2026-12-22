@@ -379,6 +379,16 @@ window.SITE = {
       features: ["8 cover designs", "Department-wise teacher list", "One-tap PDF download", "Bangla and English text", "Light and dark mode"],
       tags: ["Education", "Free"],
       note: "Unofficial student tool, not affiliated with Northern University Bangladesh."
+    },
+    {
+      id: "cv-maker",
+      name: "CV Maker",
+      url: "cv-maker/",
+      tagline: "Free CV builder with ready-made templates.",
+      description: "Pick a template, fill in your details, watch the live preview and save your CV as a PDF. Works in the browser, on phone or computer, with no sign-up.",
+      features: ["3 CV templates", "Live preview", "A4 PDF with selectable text", "JSON backup and import"],
+      tags: ["Career", "Free"],
+      note: "Your CV is saved only in your own browser."
     }
   ],
 
