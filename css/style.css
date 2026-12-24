@@ -292,3 +292,12 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); backdrop-filter: blur(4px); }
 .share-compact .share-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .share-compact .share-btn { padding: 9px 11px; }
 .share-note { font-size: .85rem; color: var(--ok); min-height: 1.2em; }
+
+/* Tools and Packages pages: centred content */
+body[data-page="tools"] .page-hero, body[data-page="packages"] .page-hero { text-align: center; }
+body[data-page="tools"] .page-hero .lead, body[data-page="packages"] .page-hero .lead { margin-left: auto; margin-right: auto; }
+body[data-page="tools"] main .card, body[data-page="packages"] main .card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+body[data-page="tools"] main .card .chips, body[data-page="tools"] main .card .btn-row, body[data-page="packages"] main .card .btn-row { justify-content: center; }
+body[data-page="tools"] main .grid, body[data-page="packages"] main .grid { display: flex; flex-wrap: wrap; justify-content: center; }
+body[data-page="tools"] main .grid > .card, body[data-page="packages"] main .grid > .card { flex: 0 1 calc(50% - 12px); min-width: min(100%, 320px); }
+body[data-page="packages"] main .card ul { text-align: left; }
