@@ -87,6 +87,13 @@ function pageHtml(p, l) {
   return `<!doctype html>
 <html lang="${l}" data-theme="dark">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KVKBK8QG');</script>
+<!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
@@ -123,6 +130,10 @@ ${(p.tags || []).map((x) => `  <meta property="article:tag" content="${esc(x)}">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body data-page="post-static" data-lang="${l}">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KVKBK8QG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
   <main id="app">
     <section class="page-hero"><div class="container article" lang="${l}">
       <a href="blog.html?lang=${l}">${tr.all}</a>
