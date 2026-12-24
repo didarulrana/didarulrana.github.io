@@ -312,6 +312,29 @@
       <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="contact.html">Get in touch</a></div>
     </div></section>`;
 
+  /* ---------- PRIVACY ---------- */
+  R.privacy = () => `
+    ${head("Privacy", "Privacy policy", "What this website collects, why, and what you can do about it. Last updated: 24 December 2026.")}
+    <section class="section"><div class="container" style="max-width:760px">
+      <h2>Who runs this site</h2>
+      <p>This is the personal website of ${esc(S.name)}, ${esc(S.location)}.</p>
+      <h2>Visit statistics (Google Analytics)</h2>
+      <p>This site, including its free tools, uses Google Analytics 4 to understand which pages are visited and how people find them. Google Analytics uses cookies and collects information such as the pages you view, the time spent on them, the referring site, your device and browser type, and your approximate location. I use it only to improve the site. I do not use it to identify you.</p>
+      <p>Google processes this data under its own terms. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">how Google uses data from sites that use its services</a>.</p>
+      <h2>How to opt out</h2>
+      <p>You can block or delete cookies in your browser settings, use a content blocker, or install the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics opt-out browser add-on</a>. The site works without analytics.</p>
+      <h2>Settings saved in your browser</h2>
+      <p>The site remembers your theme and language choice in your browser's local storage.</p>
+      <h2>NUB Cover Studio</h2>
+      <p>The details you type into the cover page tool are saved in your own browser and the PDF is made on your device. The tool does not send those details to me.</p>
+      <h2>When you contact me</h2>
+      <p>The contact and order options open your own email app or WhatsApp. If you send a message, I receive what you write and your contact details, and use them only to reply and to provide the service you asked for.</p>
+      <h2>Other services</h2>
+      <p>The site is hosted on GitHub Pages and loads fonts and some scripts from third parties such as Google Fonts and cdnjs. These services may log technical information such as your IP address. Links to other websites follow their own privacy policies.</p>
+      <h2>Questions</h2>
+      <p>Email <a href="mailto:${esc(S.email)}">${esc(S.email)}</a> with any question or to ask me to delete a message you sent.</p>
+    </div></section>`;
+
   /* ---------- BLOG ---------- */
   R.blog = () => {
     const tags = [...new Set(S.posts.flatMap((p) => p.tags))];

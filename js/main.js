@@ -80,7 +80,7 @@
     el.className = "site-footer";
     el.innerHTML = `
       <div class="container foot">
-        <div>© ${new Date().getFullYear()} ${esc(S.name)} · ${esc(S.location)} · <a href="tools.html">Free tools</a> · <span title="Anonymous visit statistics via Google Analytics">Uses Google Analytics</span></div>
+        <div>© ${new Date().getFullYear()} ${esc(S.name)} · ${esc(S.location)} · <a href="tools.html">Free tools</a> · <a href="privacy.html">Privacy</a></div>
         <div class="socials" aria-label="Social links">
           <a href="${esc(S.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">${ICON.linkedin}</a>
           <a href="${esc(S.facebook)}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">${ICON.facebook}</a>
