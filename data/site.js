@@ -226,7 +226,7 @@ window.SITE = {
       issuer: "Corporate Ask",
       category: "Professional Development",
       date: "2026-04-24",
-      image: "assets/certificates/corporate-ask-strategic-career-engineering.jpg",
+      badgeText: "SCE",
       description: "Webinar on advanced career engineering strategies, awarded for active engagement and commitment to professional development.",
       skills: ["Career strategy", "Professional development"]
     },
@@ -237,7 +237,7 @@ window.SITE = {
       issuer: "Corporate Ask",
       category: "Professional Development",
       date: "2026-04-28",
-      image: "assets/certificates/corporate-ask-bdjobs-video-resume.jpg",
+      badgeText: "BDJOBS",
       description: "Webinar presented by Firose on BDjobs and video resume strategies, awarded for active engagement and commitment to career excellence.",
       skills: ["Job search", "Video resume"]
     },
@@ -248,7 +248,7 @@ window.SITE = {
       issuer: "learnwithSF",
       category: "Technical",
       date: "2021-01-25",
-      image: "assets/certificates/learnwithsf-wordpress-theme-customization.jpg",
+      badgeText: "WP",
       description: "Successfully completed the WordPress Theme Customization course, WP Batch 01.",
       skills: ["WordPress", "Theme customization", "Web"]
     },
@@ -260,7 +260,7 @@ window.SITE = {
       issuer: "Bangladesh Technical Education Board (BTEB), Dhaka",
       category: "Technical",
       date: "2017-10-04",
-      image: "assets/certificates/btebs-graphics-design-multimedia.jpg",
+      badgeText: "BTEB",
       description: "National Skill Standard Basic Course Examination, session Jan–Jun 2017, completed through ABZ Computer Institute and English Language Dot Com, Sylhet. Result published 23 August 2017.",
       grade: "A+",
       hours: 360,
