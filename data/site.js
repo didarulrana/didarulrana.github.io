@@ -226,7 +226,7 @@ window.SITE = {
       issuer: "Corporate Ask",
       category: "Professional Development",
       date: "2026-04-24",
-      badgeText: "SCE",
+      image: "assets/certificates/corporate-ask-strategic-career-engineering.jpg",
       description: "Webinar on advanced career engineering strategies, awarded for active engagement and commitment to professional development.",
       skills: ["Career strategy", "Professional development"]
     },
@@ -237,7 +237,7 @@ window.SITE = {
       issuer: "Corporate Ask",
       category: "Professional Development",
       date: "2026-04-28",
-      badgeText: "BDJOBS",
+      image: "assets/certificates/corporate-ask-bdjobs-video-resume.jpg",
       description: "Webinar presented by Firose on BDjobs and video resume strategies, awarded for active engagement and commitment to career excellence.",
       skills: ["Job search", "Video resume"]
     },
@@ -248,7 +248,7 @@ window.SITE = {
       issuer: "learnwithSF",
       category: "Technical",
       date: "2021-01-25",
-      badgeText: "WP",
+      image: "assets/certificates/learnwithsf-wordpress-theme-customization.jpg",
       description: "Successfully completed the WordPress Theme Customization course, WP Batch 01.",
       skills: ["WordPress", "Theme customization", "Web"]
     },
