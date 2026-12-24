@@ -57,7 +57,7 @@
       <p class="muted" style="margin:0 0 10px">${esc(t.tagline)}</p>
       <p style="margin:0 0 12px">${esc(t.description)}</p>
       ${chips(t.features)}
-      <div class="btn-row" style="margin-top:16px"><a class="btn btn-primary" href="${esc(t.url)}">Open ${esc(t.name)} →</a></div>
+      <div class="btn-row" style="margin-top:16px"><a class="btn btn-primary" href="${esc(t.url)}" target="_blank" rel="noopener">Open ${esc(t.name)} →</a></div>
       ${t.note ? `<p class="muted" style="font-size:.85rem;margin:12px 0 0">${esc(t.note)}</p>` : ""}
     </article>`;
   const pkgCard = (k) => `
@@ -180,6 +180,17 @@
       </div>
     </div></section>
 
+    <section class="section"><div class="container">
+      <div class="section-head"><div><span class="eyebrow">Gift or order</span><h2>Packages</h2></div><a href="packages.html">All packages →</a></div>
+      <div class="grid g4">${S.packages.slice(0, 4).map((k) => `
+        <a class="card reveal" href="packages.html" style="color:var(--text)"><div class="pkg-icon">${k.icon}</div><h3>${esc(k.name)}</h3><p class="muted" style="margin:0;font-size:.92rem">${esc(k.tagline)}</p></a>`).join("")}</div>
+    </div></section>
+
+    ${(S.tools || []).length ? `<section class="section alt"><div class="container">
+      <div class="section-head"><div><span class="eyebrow">Free tools</span><h2>Tools I've built</h2></div><a href="tools.html">All tools →</a></div>
+      <div class="grid g2">${S.tools.map(toolCard).join("")}</div>
+    </div></section>` : ""}
+
     ${certs.length ? `<section class="section"><div class="container">
       <div class="section-head"><div><span class="eyebrow">Credentials</span><h2>Certifications</h2></div><a href="certifications.html">View all certificates →</a></div>
       <div class="grid g3">${(certs.some((c) => c.featured) ? certs.filter((c) => c.featured) : certs).slice(0, 3).map((c) => `
@@ -197,20 +208,9 @@
     </div></section>
 
     <section class="section"><div class="container">
-      <div class="section-head"><div><span class="eyebrow">Gift or order</span><h2>Packages</h2></div><a href="packages.html">All packages →</a></div>
-      <div class="grid g4">${S.packages.slice(0, 4).map((k) => `
-        <a class="card reveal" href="packages.html" style="color:var(--text)"><div class="pkg-icon">${k.icon}</div><h3>${esc(k.name)}</h3><p class="muted" style="margin:0;font-size:.92rem">${esc(k.tagline)}</p></a>`).join("")}</div>
-    </div></section>
-
-    <section class="section alt"><div class="container">
       <div class="section-head"><div><span class="eyebrow">Writing</span><h2>Latest posts</h2></div><a href="blog.html">All posts →</a></div>
       <div class="grid g3">${S.posts.slice(0, 3).map(postCard).join("")}</div>
     </div></section>
-
-    ${(S.tools || []).length ? `<section class="section"><div class="container">
-      <div class="section-head"><div><span class="eyebrow">Free tools</span><h2>Tools I've built</h2></div><a href="tools.html">All tools →</a></div>
-      <div class="grid g2">${S.tools.map(toolCard).join("")}</div>
-    </div></section>` : ""}
 
     <section class="section"><div class="container" style="text-align:center">
       <h2>Let's work together</h2>

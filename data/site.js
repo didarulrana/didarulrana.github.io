@@ -260,7 +260,7 @@ window.SITE = {
       issuer: "Bangladesh Technical Education Board (BTEB), Dhaka",
       category: "Technical",
       date: "2017-10-04",
-      image: "assets/certificates/bteb-graphics-design-multimedia.jpg",
+      image: "assets/certificates/btebs-graphics-design-multimedia.jpg",
       description: "National Skill Standard Basic Course Examination, session Jan–Jun 2017, completed through ABZ Computer Institute and English Language Dot Com, Sylhet. Result published 23 August 2017.",
       grade: "A+",
       hours: 360,
